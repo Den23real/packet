@@ -1,4 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 120" role="img" aria-label="uПАКovka">
-  <rect width="320" height="120" rx="20" fill="#ff6b3d"/>
-  <text x="30" y="78" font-family="'Fraunces', 'Times New Roman', serif" font-size="64" fill="#201a14">uПАКovka</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52">
+ <g transform="rotate(-7 24 26)">
+  <path d="M15 17V12a9 9 0 0118 0v5" fill="none" stroke="#181818" stroke-width="3.6"/>
+  <path d="M5 13Q5 11 8 11H40Q43 11 43 14L45 44Q45 48 41 48H7Q3 48 3 44Z" fill="#ffda19"/>
+  <path d="M15 11v5m18-5v5M19 24v3m10-3v3M14 32q10 13 20 0" fill="none" stroke="#181818" stroke-width="3.3" stroke-linecap="round"/>
+ </g>
 </svg>
