@@ -3,3 +3,5 @@ __MACOSX/
 .idea/
 
 __pycache__/
+.venv/
+price/~$*

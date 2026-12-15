@@ -1,7 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 52">
- <g transform="rotate(-7 24 26)">
-  <path d="M15 17V12a9 9 0 0118 0v5" fill="none" stroke="#181818" stroke-width="3.6"/>
-  <path d="M5 13Q5 11 8 11H40Q43 11 43 14L45 44Q45 48 41 48H7Q3 48 3 44Z" fill="#ffda19"/>
-  <path d="M15 11v5m18-5v5M19 24v3m10-3v3M14 32q10 13 20 0" fill="none" stroke="#181818" stroke-width="3.3" stroke-linecap="round"/>
- </g>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 140" role="img" aria-label="UПАКOVKA — пакеты, одноразовая посуда">
+  <defs>
+    <linearGradient id="red" x2="0" y2="1">
+      <stop stop-color="#df3656"/><stop offset="1" stop-color="#b40e36"/>
+    </linearGradient>
+  </defs>
+  <rect x="3" y="33" width="414" height="74" fill="#fff9ed" stroke="#cc1b41" stroke-width="6"/>
+  <rect x="89" y="1" width="188" height="138" rx="35" fill="url(#red)"/>
+  <path d="M89 28H277M89 112H277" stroke="#fff9ed" stroke-width="4"/>
+  <rect x="109" y="28" width="148" height="84" rx="10" fill="#fff9ed"/>
+  <g fill="#fffdf7" font-family="Arial, sans-serif" font-weight="900" font-size="21" text-anchor="middle" stroke="#fffdf7" stroke-width=".7">
+    <text x="183" y="21" textLength="77" lengthAdjust="spacingAndGlyphs">ПАКЕТЫ</text>
+    <text x="183" y="132" textLength="157" lengthAdjust="spacingAndGlyphs">ОДНОРАЗОВАЯ ПОСУДА</text>
+  </g>
+  <g fill="url(#red)" fill-rule="evenodd">
+    <path d="M28 46h13v34q0 6 5 6t5-6V46h13v34q0 17-18 17T28 80Z"/>
+    <path d="M119 36h38v68h-15V49h-8v55h-15ZM162 104l12-68h19l12 68h-16l-1.6-12h-9l-1.5 12Zm18-25h6l-3-26ZM210 36h15v26l9-26h16l-13 31 14 37h-17l-9-28v28h-15Z"/>
+    <g transform="translate(36 0) scale(.86 1)">
+    <path d="M290 60q0-16 15-16t15 16v20q0 16-15 16t-15-16Zm11 0v20q0 6 4 6t4-6V60q0-6-4-6t-4 6ZM323 45h12l4 34 4-34h12l-9 50h-14ZM359 45h11v19l7-19h12l-10 23 10 27h-12l-7-21v21h-11Z"/>
+    <path transform="translate(-10)" d="M402 95l8-50h12l8 50h-10l-1-9h-6l-1 9Zm12-18h4l-2-19Z"/>
+    </g>
+  </g>
 </svg>

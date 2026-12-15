@@ -22,7 +22,7 @@
   <meta name="twitter:image" content="http://upakovka-vrn.ru/img/shop/fasovka.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/shop/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/style.css?v=9279c2410e34">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -34,7 +34,7 @@
       "legalName": "ИП Крюков А.М.",
       "url": "http://upakovka-vrn.ru/",
       "logo": "http://upakovka-vrn.ru/img/logo.svg",
-      "image": "http://upakovka-vrn.ru/img/shop/hero.webp",
+      "image": "http://upakovka-vrn.ru/img/shop/storefront.webp",
       "description": "Магазин упаковочных материалов, пакетов и одноразовой посуды в Воронеже. Опт и розница с 2001 года.",
       "telephone": "+7-473-222-20-05",
       "email": "pakety@intercon.ru",
@@ -67,7 +67,12 @@
           "closes": "14:00"
         }
       ],
-      "alternateName": "uПАКovka"
+      "alternateName": "UПАКOVKA",
+      "geo": {
+        "@type": "GeoCoordinates",
+        "latitude": 51.65315,
+        "longitude": 39.240414
+      }
     },
     {
       "@type": "WebSite",
@@ -118,22 +123,25 @@
 }
   </script>
   <script src="js/header-nav.js" defer></script>
-  <script src="js/shop.js" defer></script>
+  <script src="js/prices.js?v=6c53d8af85f9" defer></script>
+  <script src="js/shop.js?v=92d68735f7c2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержанию</a>
 <header class="site-header" data-site-header>
   <div class="topbar"><div class="container">
-    <a href="contacts.html"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Воронеж, Ленинский проспект, 73а</a>
+    <a href="contacts.html#map"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.7"/></svg>Воронеж, Ленинский проспект, 73а</a>
     <span><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9.5"/><path d="M12 6v6l4 2"/></svg>Пн–Пт 9:00–18:00 <b>·</b> Сб 9:00–14:00</span>
+    <a class="call-mobile" href="tel:+74732222005">Позвонить</a>
     <a href="mailto:pakety@intercon.ru"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>pakety@intercon.ru</a>
   </div></div>
   <div class="container header-inner">
-    <a class="brand" href="index.html" aria-label="Упаковка — главная"><img src="favicon.svg" width="46" height="50" alt="">Упаковка</a>
-    <a class="btn yellow catalog" href="catalog.html"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Каталог</a>
+    <a class="brand" href="index.html" aria-label="Упаковка — главная"><img src="img/logo.svg" width="420" height="140" alt="UПАКOVKA — пакеты, одноразовая посуда"></a>
+    <a class="btn primary catalog" href="catalog.html"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Каталог</a>
     <nav class="nav" id="site-nav" data-nav aria-label="Основная навигация">
       <button class="nav-close" type="button" data-nav-close aria-label="Закрыть меню"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
       <a href="catalog.html" class="mobile-only">Каталог</a>
+      <a href="price.html">Цены</a>
       <a href="business.html">Для бизнеса</a>
       <a href="delivery.html">Как купить</a>
       <a href="about.html">О нас</a>
@@ -143,7 +151,7 @@
     <a class="phone" href="tel:+74732222005" aria-label="Позвонить +7 (473) 222-20-05"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg><span>+7 (473) 222-20-05</span></a>
     <div class="tools">
       <a class="tool" aria-label="Поиск по каталогу" title="Поиск по каталогу" href="catalog.html#search" data-search><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg></a>
-      <a class="tool" aria-label="Список для запроса цен" title="Список для запроса цен" href="contacts.html" data-request><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4.5L5 21Z"/></svg><span id="counter" hidden></span></a>
+      <button class="cart-button" data-request hidden><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>Корзина</span><strong id="counter" hidden></strong></button>
       <button class="nav-toggle tool" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="site-nav"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
     </div>
   </div>
@@ -154,45 +162,395 @@
 <section class="product">
   <img src="img/shop/fasovka.webp" alt="" width="504" height="504">
   <div><h1>Фасовочные пакеты</h1><p>Фасовка продуктов и непродовольственных товаров в магазине, на производстве и дома.</p>
-  <div class="actions"><button hidden class="add" data-add="Фасовочные пакеты" aria-label="Добавить в запрос — Фасовочные пакеты"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><span>В запрос</span></button><a class="btn outline" href="tel:+74732222005"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg>Позвонить</a></div></div>
+  <div class="actions"><a class="btn dark" href="#prices">Цены и заказ <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a><a class="btn outline" href="tel:+74732222005"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg>Позвонить</a></div></div>
+</section>
+<section class="pricelist" id="prices">
+<h2>Цены и заказ</h2>
+<p class="terms">Мелкооптовые цены · без НДС · 22.01.2025</p>
+<p><strong>Цены на сайте примерные.</strong> Точные цены подтвердим при согласовании заказа. Уточните наличие и минимальную партию.</p>
+<p class="order-fallback">Закажите по телефону <a href="tel:+74732222005">+7 (473) 222-20-05</a>
+или напишите на <a href="mailto:pakety@intercon.ru">pakety@intercon.ru</a>. Укажите название и количество.</p>
+<div class="price-tools" hidden>
+  <label class="searchbar"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" aria-label="Поиск в категории" placeholder="Поиск в категории" maxlength="100"></label>
+</div>
+<div class="search-status"><p role="status" class="matches"></p><button class="clear-prices" hidden>Сбросить фильтры</button></div>
+<div class="no-matches" hidden><a class="link" href="catalog.html">Искать во всём каталоге <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a>
+<a href="tel:+74732222005">Уточнить по телефону</a></div>
+<div class="price-rows"><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 4 × 6</h3></div></div>
+  <strong>0,15 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 4 × 6" data-id="bef576eee2af7312ac53" aria-label="В корзину — Zip Lock 4 × 6"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 6 × 8</h3></div></div>
+  <strong>0,20 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 6 × 8" data-id="967919e3509d316c0108" aria-label="В корзину — Zip Lock 6 × 8"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 7 × 10</h3></div></div>
+  <strong>0,30 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 7 × 10" data-id="689177a3ead792683bfb" aria-label="В корзину — Zip Lock 7 × 10"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 8 × 12</h3></div></div>
+  <strong>0,45 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 8 × 12" data-id="3d1811d9709d5bed7e51" aria-label="В корзину — Zip Lock 8 × 12"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 8 × 18</h3></div></div>
+  <strong>0,60 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 8 × 18" data-id="886dad9e7306cf5efd3c" aria-label="В корзину — Zip Lock 8 × 18"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 10 × 10</h3></div></div>
+  <strong>0,48 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 10 × 10" data-id="3d19eef483451ebdb029" aria-label="В корзину — Zip Lock 10 × 10"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 10 × 15</h3></div></div>
+  <strong>0,64 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 10 × 15" data-id="ececc60de3a158d27236" aria-label="В корзину — Zip Lock 10 × 15"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 10 × 18</h3></div></div>
+  <strong>0,70 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 10 × 18" data-id="8d7b602a87175a0e6169" aria-label="В корзину — Zip Lock 10 × 18"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 15 × 20</h3></div></div>
+  <strong>1,05 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 15 × 20" data-id="90e9d09cc91d57516b02" aria-label="В корзину — Zip Lock 15 × 20"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 15 × 22</h3></div></div>
+  <strong>1,30 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 15 × 22" data-id="13f70861c7bd6e765efb" aria-label="В корзину — Zip Lock 15 × 22"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 18 × 25</h3></div></div>
+  <strong>1,80 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 18 × 25" data-id="44f73c790c4b4bb0703d" aria-label="В корзину — Zip Lock 18 × 25"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 20 × 25</h3></div></div>
+  <strong>1,80 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 20 × 25" data-id="5a7075215e9c81c839fe" aria-label="В корзину — Zip Lock 20 × 25"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 20 × 30</h3></div></div>
+  <strong>2,40 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 20 × 30" data-id="a3a1cf7953d353b4f20a" aria-label="В корзину — Zip Lock 20 × 30"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 25 × 30</h3></div></div>
+  <strong>2,80 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 25 × 30" data-id="82dce58dae41b4cef45f" aria-label="В корзину — Zip Lock 25 × 30"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Zip Lock 25 × 35</h3></div></div>
+  <strong>2,90 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Zip Lock 25 × 35" data-id="795f0d1a8a61ada8e967" aria-label="В корзину — Zip Lock 25 × 35"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Набор пакетов с защелкой «Баночки для хранения-900мл/500мл/150мл» 3 шт../набор, Komfi/40</h3></div></div>
+  <strong>65 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Набор пакетов с защелкой «Баночки для хранения-900мл/500мл/150мл» 3 шт../набор, Komfi/40" data-id="2f926de65f6f407017c7" aria-label="В корзину — Набор пакетов с защелкой «Баночки для хранения-900мл/500мл/150мл» 3 шт../набор, Komfi/40"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/pouch.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет &quot;Дой-Пак&quot; бумажный (40 гр/м2) с ЗИП замком и прозрачным окошком 160 × 250+(45+45)/350</h3></div></div>
+  <strong>12,50 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет &quot;Дой-Пак&quot; бумажный (40 гр/м2) с ЗИП замком и прозрачным окошком 160 × 250+(45+45)/350" data-id="e6941e733b3381c14669" aria-label="В корзину — Пакет &quot;Дой-Пак&quot; бумажный (40 гр/м2) с ЗИП замком и прозрачным окошком 160 × 250+(45+45)/350"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/pouch.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет &quot;Дой-Пак&quot; бумажный (40 гр/м2) с ЗИП замком и прозрачным окошком 40мм 105 × 185+(30+30)/(50/500)</h3></div></div>
+  <strong>7,90 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет &quot;Дой-Пак&quot; бумажный (40 гр/м2) с ЗИП замком и прозрачным окошком 40мм 105 × 185+(30+30)/(50/500)" data-id="f5e5dffbfc71b96f2eca" aria-label="В корзину — Пакет &quot;Дой-Пак&quot; бумажный (40 гр/м2) с ЗИП замком и прозрачным окошком 40мм 105 × 185+(30+30)/(50/500)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет для вакуумной упаковки 20 × 30</h3></div></div>
+  <strong>6,50 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет для вакуумной упаковки 20 × 30" data-id="b0947d7cc9db9b1e41c1" aria-label="В корзину — Пакет для вакуумной упаковки 20 × 30"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет для вакуумной упаковки 25 × 35</h3></div></div>
+  <strong>10 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет для вакуумной упаковки 25 × 35" data-id="539e7e86163ad24bde37" aria-label="В корзину — Пакет для вакуумной упаковки 25 × 35"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/pouch.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет Дой-Пак ПП с зип-локом Металлизир. Белый матовый 170 × 260+(45+45)/100</h3></div></div>
+  <strong>28 ₽ <small>/ кг</small></strong>
+  <button hidden class="add" data-add="Пакет Дой-Пак ПП с зип-локом Металлизир. Белый матовый 170 × 260+(45+45)/100" data-id="9f907404624fbde44c50" aria-label="В корзину — Пакет Дой-Пак ПП с зип-локом Металлизир. Белый матовый 170 × 260+(45+45)/100"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/pouch.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет Дой-Пак ПП с зип-локом Металлизир. с прозрачной стенкой 130 × 130+(35+35)/350</h3></div></div>
+  <strong>9 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет Дой-Пак ПП с зип-локом Металлизир. с прозрачной стенкой 130 × 130+(35+35)/350" data-id="2e8731c9f803810473d8" aria-label="В корзину — Пакет Дой-Пак ПП с зип-локом Металлизир. с прозрачной стенкой 130 × 130+(35+35)/350"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/pouch.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет Дой-Пак ПП с зип-локом Черный с овальным окошком 160 × 210+(40+40)/(50/200)</h3></div></div>
+  <strong>16,50 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет Дой-Пак ПП с зип-локом Черный с овальным окошком 160 × 210+(40+40)/(50/200)" data-id="8409af355c76d649c044" aria-label="В корзину — Пакет Дой-Пак ПП с зип-локом Черный с овальным окошком 160 × 210+(40+40)/(50/200)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 10 × 15</h3></div></div>
+  <strong>1,40 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 10 × 15" data-id="f8d941ff32952b4dd032" aria-label="В корзину — Пакет клапан со скотчем 10 × 15"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 15 × 35</h3></div></div>
+  <strong>3,20 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 15 × 35" data-id="e97dc3fad8f90b4aa883" aria-label="В корзину — Пакет клапан со скотчем 15 × 35"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 16 × 20</h3></div></div>
+  <strong>2 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 16 × 20" data-id="d8c514f451d14dfd37d4" aria-label="В корзину — Пакет клапан со скотчем 16 × 20"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 18 × 26</h3></div></div>
+  <strong>2,65 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 18 × 26" data-id="57ae835e7ba39e2d9bd3" aria-label="В корзину — Пакет клапан со скотчем 18 × 26"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 45 × 50</h3></div></div>
+  <strong>10 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 45 × 50" data-id="8acd7c98aab19d35e583" aria-label="В корзину — Пакет клапан со скотчем 45 × 50"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 50 × 65</h3></div></div>
+  <strong>13 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 50 × 65" data-id="7784e777c261cdf91d7b" aria-label="В корзину — Пакет клапан со скотчем 50 × 65"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 7 × 12</h3></div></div>
+  <strong>1,10 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 7 × 12" data-id="9461c668ef9934bee115" aria-label="В корзину — Пакет клапан со скотчем 7 × 12"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 8 × 10</h3></div></div>
+  <strong>1,20 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 8 × 10" data-id="13f33346d0d13fe002cb" aria-label="В корзину — Пакет клапан со скотчем 8 × 10"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет клапан со скотчем 8 × 18</h3></div></div>
+  <strong>1,30 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет клапан со скотчем 8 × 18" data-id="52afb482a4c41a087a8d" aria-label="В корзину — Пакет клапан со скотчем 8 × 18"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/envelope.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет курьерский 24 × 32 × 4 (50мк) б/кармана</h3></div></div>
+  <strong>4,50 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет курьерский 24 × 32 × 4 (50мк) б/кармана" data-id="fa7ef1ae053a8305bbad" aria-label="В корзину — Пакет курьерский 24 × 32 × 4 (50мк) б/кармана"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет-слайдер ПВД 60 мкм 20 × 25</h3></div></div>
+  <strong>6 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет-слайдер ПВД 60 мкм 20 × 25" data-id="a078b5286f0cef831a82" aria-label="В корзину — Пакет-слайдер ПВД 60 мкм 20 × 25"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>пвд 35 × 41 (50 мк)</h3></div></div>
+  <strong>1,35 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="пвд 35 × 41 (50 мк)" data-id="c595fad48ce71166b7aa" aria-label="В корзину — пвд 35 × 41 (50 мк)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>пвд 40 × 70 (70мк)</h3></div></div>
+  <strong>3 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="пвд 40 × 70 (70мк)" data-id="386568a183993ae1a5ec" aria-label="В корзину — пвд 40 × 70 (70мк)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>пвд 40 × 80 (70мк)</h3></div></div>
+  <strong>4,40 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="пвд 40 × 80 (70мк)" data-id="04748cfb36c7ec7e5a84" aria-label="В корзину — пвд 40 × 80 (70мк)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>пвд 80 × 150 (70мк) 155г</h3></div></div>
+  <strong>23,25 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="пвд 80 × 150 (70мк) 155г" data-id="4d71de883a0a1ebc992a" aria-label="В корзину — пвд 80 × 150 (70мк) 155г"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 16 × 24</h3></div></div>
+  <strong>110 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 16 × 24" data-id="23e96679cb6e0b91bdaa" aria-label="В корзину — Фасовочный пакет ПНД 16 × 24"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 18 × 27</h3></div></div>
+  <strong>124 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 18 × 27" data-id="c2ffce108ef7c921ed0b" aria-label="В корзину — Фасовочный пакет ПНД 18 × 27"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 22 × 32 8мк (белая 700 шт.)</h3></div></div>
+  <strong>174 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 22 × 32 8мк (белая 700 шт.)" data-id="4d976ce0c20194ba5f10" aria-label="В корзину — Фасовочный пакет ПНД 22 × 32 8мк (белая 700 шт.)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 22 × 32 8мк (желтая)</h3></div></div>
+  <strong>194 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 22 × 32 8мк (желтая)" data-id="d5741d13af2207d3836c" aria-label="В корзину — Фасовочный пакет ПНД 22 × 32 8мк (желтая)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 22 × 35 8мк (желтая)</h3></div></div>
+  <strong>210 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 22 × 35 8мк (желтая)" data-id="21974dc49325a3eab355" aria-label="В корзину — Фасовочный пакет ПНД 22 × 35 8мк (желтая)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 22 × 38 8мк (желтая)</h3></div></div>
+  <strong>210 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 22 × 38 8мк (желтая)" data-id="32de8c6b88c5d51d2e8a" aria-label="В корзину — Фасовочный пакет ПНД 22 × 38 8мк (желтая)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 22 × 26 СОЛНЫШКО</h3></div></div>
+  <strong>176 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 22 × 26 СОЛНЫШКО" data-id="8f727dc81285d12f8f47" aria-label="В корзину — Фасовочный пакет ПНД 22 × 26 СОЛНЫШКО"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 22 × 32 СОЛНЫШКО</h3></div></div>
+  <strong>210 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 22 × 32 СОЛНЫШКО" data-id="4a6c89781bd851670b09" aria-label="В корзину — Фасовочный пакет ПНД 22 × 32 СОЛНЫШКО"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 22 × 35 СОЛНЫШКО</h3></div></div>
+  <strong>232 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 22 × 35 СОЛНЫШКО" data-id="a3d11a3387d2e6f12dc3" aria-label="В корзину — Фасовочный пакет ПНД 22 × 35 СОЛНЫШКО"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 22 × 38 СОЛНЫШКО</h3></div></div>
+  <strong>225 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 22 × 38 СОЛНЫШКО" data-id="524700982d6653fc5470" aria-label="В корзину — Фасовочный пакет ПНД 22 × 38 СОЛНЫШКО"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД 26 × 35 СОЛНЫШКО</h3></div></div>
+  <strong>245 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД 26 × 35 СОЛНЫШКО" data-id="3412d3db5bf7d5eaa8c2" aria-label="В корзину — Фасовочный пакет ПНД 26 × 35 СОЛНЫШКО"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД В 24 × 37( 8мк) · 500 шт.</h3></div></div>
+  <strong>0,48 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД В 24 × 37( 8мк) · 500 шт." data-id="91cf22741ef8c0ed2abb" aria-label="В корзину — Фасовочный пакет ПНД В 24 × 37( 8мк) · 500 шт."><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД В 24 × 37(10мк) · 500 шт.</h3></div></div>
+  <strong>0,52 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД В 24 × 37(10мк) · 500 шт." data-id="5bc7c763a90351aeecf4" aria-label="В корзину — Фасовочный пакет ПНД В 24 × 37(10мк) · 500 шт."><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД В 30 × 40( 8мк) · 500 шт.</h3></div></div>
+  <strong>0,53 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД В 30 × 40( 8мк) · 500 шт." data-id="f6d6546784e9f8b0a648" aria-label="В корзину — Фасовочный пакет ПНД В 30 × 40( 8мк) · 500 шт."><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД В 30 × 40(10мк) · 500 шт.</h3></div></div>
+  <strong>0,62 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД В 30 × 40(10мк) · 500 шт." data-id="717279dde919d81900f9" aria-label="В корзину — Фасовочный пакет ПНД В 30 × 40(10мк) · 500 шт."><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД И 16 × 24 Евро</h3></div></div>
+  <strong>127 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД И 16 × 24 Евро" data-id="bf8091170df66794206d" aria-label="В корзину — Фасовочный пакет ПНД И 16 × 24 Евро"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД И 18 × 27 Евро</h3></div></div>
+  <strong>145 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД И 18 × 27 Евро" data-id="4022e5abbfe059fce4ac" aria-label="В корзину — Фасовочный пакет ПНД И 18 × 27 Евро"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД И 22 × 26 Евро</h3></div></div>
+  <strong>149 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД И 22 × 26 Евро" data-id="c4bd6fb012ac41e476ad" aria-label="В корзину — Фасовочный пакет ПНД И 22 × 26 Евро"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД И 22 × 32 Евро</h3></div></div>
+  <strong>184 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД И 22 × 32 Евро" data-id="255a56024744f51e3aad" aria-label="В корзину — Фасовочный пакет ПНД И 22 × 32 Евро"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД И 22 × 35 Евро</h3></div></div>
+  <strong>198 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД И 22 × 35 Евро" data-id="a1244b507bb3b7ec51c3" aria-label="В корзину — Фасовочный пакет ПНД И 22 × 35 Евро"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД И 22 × 38 Евро</h3></div></div>
+  <strong>203 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД И 22 × 38 Евро" data-id="bb5ad1cba6419f356cfa" aria-label="В корзину — Фасовочный пакет ПНД И 22 × 38 Евро"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД И 26 × 35 Евро</h3></div></div>
+  <strong>220 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД И 26 × 35 Евро" data-id="c1246ec1072a4051d6f0" aria-label="В корзину — Фасовочный пакет ПНД И 26 × 35 Евро"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/roll.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Рул 18 × 27(12мк) · 75 шт.</h3></div></div>
+  <strong>18 ₽ <small>/ рулон</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Рул 18 × 27(12мк) · 75 шт." data-id="886d7df4728b48e3eac3" aria-label="В корзину — Фасовочный пакет ПНД Рул 18 × 27(12мк) · 75 шт."><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/roll.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Рул 24 × 37(11мк) цветные (75 шт.)/1уп-5рул</h3></div></div>
+  <strong>42 ₽ <small>/ рулон</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Рул 24 × 37(11мк) цветные (75 шт.)/1уп-5рул" data-id="360ce8a839da3dbd3101" aria-label="В корзину — Фасовочный пакет ПНД Рул 24 × 37(11мк) цветные (75 шт.)/1уп-5рул"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/roll.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Рул 24 × 37(9мк) роз/б/ц.(80 шт.)/1уп-5рул</h3></div></div>
+  <strong>34 ₽ <small>/ рулон</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Рул 24 × 37(9мк) роз/б/ц.(80 шт.)/1уп-5рул" data-id="8ebfad0dcbe26827f17c" aria-label="В корзину — Фасовочный пакет ПНД Рул 24 × 37(9мк) роз/б/ц.(80 шт.)/1уп-5рул"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/roll.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Рул 30 × 40(12мк) (65 шт.)/1уп-5рул</h3></div></div>
+  <strong>40 ₽ <small>/ рулон</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Рул 30 × 40(12мк) (65 шт.)/1уп-5рул" data-id="e8bd1619e1682ada6beb" aria-label="В корзину — Фасовочный пакет ПНД Рул 30 × 40(12мк) (65 шт.)/1уп-5рул"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/roll.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Рул 30 × 40(12мк) цветные (75 шт.)/1уп-5рул</h3></div></div>
+  <strong>46 ₽ <small>/ рулон</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Рул 30 × 40(12мк) цветные (75 шт.)/1уп-5рул" data-id="4e68457b29096ef339c1" aria-label="В корзину — Фасовочный пакет ПНД Рул 30 × 40(12мк) цветные (75 шт.)/1уп-5рул"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/roll.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Рул 30 × 40(9мк) б/ц /розовые (80 шт.)/1уп-5рул</h3></div></div>
+  <strong>43 ₽ <small>/ рулон</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Рул 30 × 40(9мк) б/ц /розовые (80 шт.)/1уп-5рул" data-id="b503a6c119affdb15a58" aria-label="В корзину — Фасовочный пакет ПНД Рул 30 × 40(9мк) б/ц /розовые (80 шт.)/1уп-5рул"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Я 24 × 37(10мк)Яблоко</h3></div></div>
+  <strong>260 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Я 24 × 37(10мк)Яблоко" data-id="70eff47e3b625012607b" aria-label="В корзину — Фасовочный пакет ПНД Я 24 × 37(10мк)Яблоко"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Я 24 × 37(12мк)Ягода</h3></div></div>
+  <strong>268 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Я 24 × 37(12мк)Ягода" data-id="4598b442704f1bb23183" aria-label="В корзину — Фасовочный пакет ПНД Я 24 × 37(12мк)Ягода"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Я 26 × 35(12мк)Ягода</h3></div></div>
+  <strong>325 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Я 26 × 35(12мк)Ягода" data-id="52476c082e1dad02895b" aria-label="В корзину — Фасовочный пакет ПНД Я 26 × 35(12мк)Ягода"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Я 26 × 35(8мк)Яблоко</h3></div></div>
+  <strong>250 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Я 26 × 35(8мк)Яблоко" data-id="0ddead4d43a0bba9345a" aria-label="В корзину — Фасовочный пакет ПНД Я 26 × 35(8мк)Яблоко"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Я 30 × 40(10мк)Яблоко/5</h3></div></div>
+  <strong>350 ₽ <small>/ упак.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Я 30 × 40(10мк)Яблоко/5" data-id="4b95aa2cd2a6b3599a61" aria-label="В корзину — Фасовочный пакет ПНД Я 30 × 40(10мк)Яблоко/5"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Фасовочный пакет ПНД Я 30 × 40(12мк)Ягода</h3></div></div>
+  <strong>390 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Фасовочный пакет ПНД Я 30 × 40(12мк)Ягода" data-id="fe0ef2c409ba3524d07d" aria-label="В корзину — Фасовочный пакет ПНД Я 30 × 40(12мк)Ягода"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div><div class="sku" data-category="fasovka">
+  <div class="item-info"><img class="mini" src="img/items/kraft.webp" width="160" height="160" alt="" loading="lazy"><div><small>Фасовочные пакеты</small><h3>Пакет бумажный 180 × 85 × 350 б/п ВПМ 40 100 шт. (2000 шт в кор.)</h3></div></div>
+  <strong>2,50 ₽ <small>/ шт.</small></strong>
+  <button hidden class="add" data-add="Пакет бумажный 180 × 85 × 350 б/п ВПМ 40 100 шт. (2000 шт в кор.)" data-id="fbc2df9e24c70782494e" aria-label="В корзину — Пакет бумажный 180 × 85 × 350 б/п ВПМ 40 100 шт. (2000 шт в кор.)"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button>
+</div></div>
+<button class="btn outline more" hidden>Показать ещё</button>
 </section>
 <section class="spec" id="tableware">
-  <div><h2>Варианты для заказа</h2><p>Размеры и фасовка приведены для ориентира. Часть примеров взята из прайса от 22.01.2025. Уточните наличие перед покупкой.</p>
-  <div class="rows"><div><div><h3>Пакеты ПНД</h3><p>Прозрачные шуршащие пакеты со складками и без. Примеры фасовки — рулон 100 шт., пачка 500 шт. или пласт 1000 шт.</p></div><button hidden class="add" data-add="Фасовочные пакеты — Пакеты ПНД" aria-label="Добавить в запрос — Фасовочные пакеты — Пакеты ПНД"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><span>В запрос</span></button></div>
-<div><div><h3>Пакеты ПВД</h3><p>Для фасовки и хранения. Нестандартные размеры ПВД можно заказать от 300 кг одного типоразмера.</p></div><button hidden class="add" data-add="Фасовочные пакеты — Пакеты ПВД" aria-label="Добавить в запрос — Фасовочные пакеты — Пакеты ПВД"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><span>В запрос</span></button></div>
-<div><div><h3>Zip-lock с замком</h3><p>Пакеты с застёжкой для повторного открывания. Например, 4 × 6, 8 × 12, 10 × 15, 20 × 30 и 25 × 35 см.</p></div><button hidden class="add" data-add="Фасовочные пакеты — Zip-lock с замком" aria-label="Добавить в запрос — Фасовочные пакеты — Zip-lock с замком"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><span>В запрос</span></button></div>
-<div><div><h3>Дой-пак и вакуумные пакеты</h3><p>Бумажные пакеты с зип-замком и окошком. Для вакуумной упаковки — пакеты 20 × 30 и 25 × 35 см.</p></div><button hidden class="add" data-add="Фасовочные пакеты — Дой-пак и вакуумные пакеты" aria-label="Добавить в запрос — Фасовочные пакеты — Дой-пак и вакуумные пакеты"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg><span>В запрос</span></button></div>
+  <div><h2>Подбор по типу</h2><p>Добавьте вариант в корзину, чтобы уточнить цену и размер. Часть примеров взята из прайса от 22.01.2025. Уточните наличие перед покупкой.</p>
+  <div class="rows"><div><div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><h3>Пакеты ПНД</h3><p>Прозрачные шуршащие пакеты со складками и без. Примеры фасовки — рулон 100 шт., пачка 500 шт. или пласт 1000 шт.</p></div></div><button hidden class="add" data-add="Фасовочные пакеты — Пакеты ПНД" data-id="" aria-label="В корзину — Фасовочные пакеты — Пакеты ПНД"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button></div>
+<div><div class="item-info"><img class="mini" src="img/items/flat.webp" width="160" height="160" alt="" loading="lazy"><div><h3>Пакеты ПВД</h3><p>Для фасовки и хранения. Нестандартные размеры ПВД можно заказать от 300 кг одного типоразмера.</p></div></div><button hidden class="add" data-add="Фасовочные пакеты — Пакеты ПВД" data-id="" aria-label="В корзину — Фасовочные пакеты — Пакеты ПВД"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button></div>
+<div><div class="item-info"><img class="mini" src="img/items/zip.webp" width="160" height="160" alt="" loading="lazy"><div><h3>Zip-lock с замком</h3><p>Пакеты с застёжкой для повторного открывания. Например, 4 × 6, 8 × 12, 10 × 15, 20 × 30 и 25 × 35 см.</p></div></div><button hidden class="add" data-add="Фасовочные пакеты — Zip-lock с замком" data-id="" aria-label="В корзину — Фасовочные пакеты — Zip-lock с замком"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button></div>
+<div><div class="item-info"><img class="mini" src="img/items/pouch.webp" width="160" height="160" alt="" loading="lazy"><div><h3>Дой-пак и вакуумные пакеты</h3><p>Бумажные пакеты с зип-замком и окошком. Для вакуумной упаковки — пакеты 20 × 30 и 25 × 35 см.</p></div></div><button hidden class="add" data-add="Фасовочные пакеты — Дой-пак и вакуумные пакеты" data-id="" aria-label="В корзину — Фасовочные пакеты — Дой-пак и вакуумные пакеты"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg><span>В корзину</span></button></div>
 </div></div>
   <aside class="box"><h3>Как выбрать</h3><p>Укажите ширину, высоту, толщину плёнки и количество. Для объёмного содержимого уточните размер боковых складок. Для пищевых продуктов проверьте назначение упаковки.</p><figure><img src="img/products/fasovka.jpg" width="300" height="222" loading="lazy" alt="Фасовочные пакеты — пример из ассортимента"><figcaption>Образец из каталога магазина</figcaption></figure></aside>
 </section>
-<section class="cta"><div><h2>Уточните цены и наличие</h2>
-<p>Укажите размеры и количество или позвоните в магазин.</p></div>
-<div class="actions"><a class="btn dark" href="mailto:pakety@intercon.ru?subject=Запрос%20прайса" data-request><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16q0 2 2 2h12q2 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg>Запросить прайс</a><a class="btn outline" href="tel:+74732222005"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg>Позвонить</a></div></section>
+<section class="cta"><div><h2>Как заказать</h2>
+<p>Добавьте товары в корзину и оформите заказ по почте или позвоните в магазин.</p></div>
+<div class="actions"><a class="btn dark" href="price.html"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16q0 2 2 2h12q2 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg>Цены и заказ</a><a class="btn outline" href="tel:+74732222005"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg>Позвонить</a></div></section>
 <section><div class="section-head"><h2>Смотрите также</h2><a class="link" href="catalog.html">Весь каталог <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></a></div><div class="related"><a href="pakety-majka.html">Пакеты «майка» <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="pishchevaya-plenka.html">Пищевая плёнка и фольга <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a><a href="klejkie-lenty.html">Скотч и клейкие ленты <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19 19 5M6 5h13v13"/></svg></a></div></section>
 </main>
 <footer>
   <div class="container foot">
-    <div><a class="brand" href="index.html"><img src="favicon.svg" width="46" height="50" alt="">Упаковка</a>
+    <div><a class="brand" href="index.html"><img src="img/logo.svg" width="420" height="140" alt="UПАКOVKA — пакеты, одноразовая посуда"></a>
       <p>ИП Крюков А.М. · uПАКovka<br>Опт и розница с 2001 года</p></div>
-    <nav aria-label="Разделы сайта"><a href="catalog.html">Каталог товаров</a><a href="business.html">Для бизнеса</a><a href="delivery.html">Как купить</a><a href="about.html">О нас</a></nav>
+    <nav aria-label="Разделы сайта"><a href="catalog.html">Каталог товаров</a><a href="price.html">Цены и заказ</a><a href="business.html">Для бизнеса</a><a href="delivery.html">Как купить</a><a href="delivery.html#delivery">Доставка</a><a href="about.html">О нас</a></nav>
     <div><a href="contacts.html"><strong>Воронеж, Ленинский проспект, 73а</strong></a><p>Пн–Пт 9:00–18:00 без перерыва<br>Сб 9:00–14:00 · Вс выходной</p></div>
     <div><a class="phone" href="tel:+74732222005">+7 (473) 222-20-05</a><a href="mailto:pakety@intercon.ru">pakety@intercon.ru</a><a href="contacts.html">Контакты и проезд →</a></div>
   </div>
 </footer>
 
-<button type="button" class="btn dark floating" data-request hidden><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5q0-2 2-2h10q2 0 2 2v16l-7-4.5L5 21Z"/></svg> Открыть запрос <strong id="total"></strong></button>
+<div class="sr-only" role="status" id="cart-status"></div>
+<button type="button" class="btn dark floating" data-request hidden><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h3l3 13h11l3-10H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg> Открыть корзину <strong id="total"></strong></button>
+<template id="cart-line">
+  <div class="cart-line">
+    <div class="item-info"><img class="mini" src="img/items/parcel.webp" alt="" width="160" height="160"><strong></strong></div><button class="tool remove"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button>
+    <small></small>
+    <div class="line-amount"><div class="quant"><button class="minus" aria-label="Уменьшить количество">−</button>
+    <input required type="number" inputmode="numeric" min="1" max="999999" step="1">
+    <button class="plus" aria-label="Увеличить количество">+</button><span class="unit"></span></div>
+    <b></b></div><small class="quantity-error" hidden>Введите целое число от 1 до 999 999.</small>
+  </div>
+</template>
 <dialog id="quote" aria-labelledby="quote-title">
   <form method="dialog"><button class="tool" aria-label="Закрыть"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
-  <h2 id="quote-title">Запросить прайс</h2>
-  <p>Добавьте позиции из <a class="link" href="catalog.html">каталога</a> или напишите, что вам нужно. Можно запросить общий прайс без списка.</p>
-  <div id="selection"></div>
-  <label for="notes">Комментарий к запросу</label>
-  <textarea id="notes" rows="3" maxlength="800" placeholder="Например, нужны стаканы 200 мл, 10 упаковок для кафе"></textarea>
-  <p>Откроется черновик письма на <strong>pakety@intercon.ru</strong>. Проверьте и отправьте его в почтовом приложении.</p>
-  <div class="actions"><a class="btn dark" id="compose" href="mailto:pakety@intercon.ru"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Подготовить письмо</a>
-  <button class="btn outline" id="copy">Скопировать текст</button></div>
+  <h2 id="quote-title">Корзина</h2>
+  <div id="empty"><p>Здесь появятся выбранные товары. Откройте цены и нажмите «В корзину» рядом с нужным размером.</p>
+    <div class="actions"><a class="btn dark" href="price.html"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16q0 2 2 2h12q2 0 2-2V8zM14 2v6h6M8 12h8m-8 4h6"/></svg>Выбрать товары</a><a class="btn outline" href="tel:+74732222005"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg>Позвонить</a></div></div>
+  <div id="filled" hidden>
+    <div id="basket">
+      <p>Проверьте количество. На следующем шаге можно заказать доставку.</p>
+      <div id="selection"></div>
+      <p class="terms">Мелкооптовые цены · без НДС · 22.01.2025. Наличие уточните при заказе.</p>
+      <div class="cart-actions">
+        <div class="bill"><b>Предварительно</b><strong id="sum"></strong></div>
+        <p class="terms"><strong>Цены на сайте примерные.</strong> Точные цены подтвердим при согласовании заказа.</p>
+        <p id="unpriced"></p>
+        <div class="actions"><button id="checkout" class="btn dark">Оформить заказ <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button><button class="btn outline" id="continue">Продолжить выбор</button></div>
+      </div>
+    </div>
+    <div id="review" hidden>
+      <button class="link" id="back">← Изменить корзину</button>
+      <div class="order-summary">
+        <p id="summary"></p>
+        <p class="terms"><strong>Цены на сайте примерные.</strong> Точные цены подтвердим при согласовании заказа.</p>
+        <details id="order-details"><summary>Состав заказа <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary><ul id="order-lines"></ul></details>
+      </div>
+      <div class="delivery-option">
+        <label><input id="delivery-request" type="checkbox" aria-describedby="delivery-hint">Нужна доставка <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17H2V5h12v12H8m6-9h4l4 5v4h-2m-6 0h2m-2-4h8"/><circle cx="6" cy="17" r="2"/><circle cx="18" cy="17" r="2"/></svg></label>
+        <p id="delivery-hint">Стоимость и срок доставки согласуем отдельно.</p>
+        <p id="delivery-instructions" hidden>При звонке назовите адрес или укажите его в комментарии к заказу. Доставка в сумму товаров не входит.</p>
+      </div>
+      <h3>Позвонить в магазин</h3>
+      <p>Назовите товары и количество. Пн–Пт 9:00–18:00, Сб 9:00–14:00.</p>
+      <a class="phone" href="tel:+74732222005"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg>+7 (473) 222-20-05</a>
+      <h3>Или заказать по почте</h3>
+      <label for="notes">Комментарий к заказу</label>
+      <textarea id="notes" rows="2" maxlength="800" placeholder="Например, нужен счёт для организации"></textarea>
+      <p id="mail-hint"></p>
+      <div class="actions"><a class="btn dark" id="compose" href="mailto:pakety@intercon.ru"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></svg>Открыть почту</a>
+      <button class="btn dark" id="show-text" hidden>Показать текст заказа</button>
+      <button class="btn outline" id="copy">Скопировать заказ</button></div>
+      <p>Адрес магазина — <strong>pakety@intercon.ru</strong></p>
+      <textarea aria-label="Текст для копирования" id="manual" hidden readonly rows="6"></textarea>
+    </div>
+  </div>
   <p role="status" id="feedback"></p>
-  <textarea aria-label="Текст для копирования" id="manual" hidden readonly rows="6"></textarea>
 </dialog>
 <dialog id="finder" aria-labelledby="find-title">
   <form method="dialog"><button class="tool" aria-label="Закрыть"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>

@@ -5,7 +5,7 @@
   "legalName": "ИП Крюков А.М.",
   "url": "http://upakovka-vrn.ru/",
   "logo": "http://upakovka-vrn.ru/img/logo.svg",
-  "image": "http://upakovka-vrn.ru/img/shop/hero.webp",
+  "image": "http://upakovka-vrn.ru/img/shop/storefront.webp",
   "description": "Магазин упаковочных материалов, пакетов и одноразовой посуды в Воронеже. Опт и розница с 2001 года.",
   "telephone": "+7-473-222-20-05",
   "email": "pakety@intercon.ru",
@@ -38,5 +38,10 @@
       "closes": "14:00"
     }
   ],
-  "alternateName": "uПАКovka"
+  "alternateName": "UПАКOVKA",
+  "geo": {
+    "@type": "GeoCoordinates",
+    "latitude": 51.65315,
+    "longitude": 39.240414
+  }
 }
