@@ -1,0 +1,42 @@
+{
+  "@type": "Store",
+  "@id": "http://upakovka-vrn.ru/#store",
+  "name": "Упаковка",
+  "legalName": "ИП Крюков А.М.",
+  "url": "http://upakovka-vrn.ru/",
+  "logo": "http://upakovka-vrn.ru/img/logo.svg",
+  "image": "http://upakovka-vrn.ru/img/shop/hero.webp",
+  "description": "Магазин упаковочных материалов, пакетов и одноразовой посуды в Воронеже. Опт и розница с 2001 года.",
+  "telephone": "+7-473-222-20-05",
+  "email": "pakety@intercon.ru",
+  "foundingDate": "2001",
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Воронеж",
+    "addressRegion": "Воронежская область",
+    "streetAddress": "Ленинский проспект, 73а",
+    "addressCountry": "RU"
+  },
+  "hasMap": "https://yandex.ru/maps/org/pakety_i_odnorazovaya_posuda/47439059897/",
+  "openingHoursSpecification": [
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": [
+        "Monday",
+        "Tuesday",
+        "Wednesday",
+        "Thursday",
+        "Friday"
+      ],
+      "opens": "09:00",
+      "closes": "18:00"
+    },
+    {
+      "@type": "OpeningHoursSpecification",
+      "dayOfWeek": "Saturday",
+      "opens": "09:00",
+      "closes": "14:00"
+    }
+  ],
+  "alternateName": "uПАКovka"
+}
