@@ -1,166 +1,13 @@
 (() => {
   const select = selector => document.querySelector(selector);
   const current = location.pathname.split('/').pop() || 'index.html';
-  document.querySelectorAll('.nav a, .header-inner .catalog').forEach(link => {
+  document.querySelectorAll('.nav a, .header-inner .catalog, .mobile-dock a').forEach(link => {
     if (link.getAttribute('href') === current) link.setAttribute('aria-current', 'page');
   });
 
-  // Match a complete measurement, so "20 л" never suggests "120 л".
-  const aliases = new Map([
-    ['майки', 'майка'], ['мусорные', 'мусор'], ['мусора', 'мусор'],
-    ['мусорный', 'мусор'], ['мешок', 'мешки'], ['пакеты', 'пакет'],
-    ['фасовка', 'фасов'], ['фасовочные', 'фасов'], ['фасовочный', 'фасов']
-  ]);
-  const words = value => (value.toLowerCase().replaceAll('ё', 'е')
-    .replace(/(\d),(?=\d)/g, '$1.')
-    .replace(/(\d)\s*(см|мм|м)?\s*[xх×*]\s*(?=\d)/g, '$1$2x')
-    .replace(/(\d)\s+(?=(?:мл|л|см|мм|мкм|м|шт|кг)(?![а-я]))/g, '$1')
-    .replace(/зип[ -]?лок|zip[ -]?lock/g, 'ziplock')
-    .match(/[а-яa-z0-9]+(?:\.\d+[а-яa-z0-9]*)*/g) || [])
-    .map(word => aliases.get(word) || word);
-  const matches = (tokens, terms) => terms.every(term => tokens.some(token =>
-    /\d/.test(term) ? token === term || (/^\d+(?:\.\d+)?(?:x\d+(?:\.\d+)?)*$/.test(term) &&
-      token.replace(/[а-я]+(?=x|$)/g, '') === term) : token.includes(term)));
-
   const quote = select('#quote');
   if (!quote.showModal || !window.priceList) return;
-  const {items: prices, conditions, categories} = window.priceList;
-  function priceWords(item) {
-    // The film category also contains parchment and foil. Match the actual material.
-    const category = item.category === 'film' ?
-      (/стрейч/i.test(item.name) ? 'пленка' : '') : categories[item.category];
-    return [...words(category || ''), ...words(item.name), ...words(item.unit)];
-  }
-  const params = new URLSearchParams(location.search);
-  const initialQuery = (params.get('q') || '').slice(0, 100);
-  const queryLink = (path, query, target) =>
-    path + (query ? '?q=' + encodeURIComponent(query) : '') + '#' + target;
-  function syncSearch(query, category) {
-    if (location.protocol === 'file:') return;
-    const url = new URL(location.href);
-    for (const [key, value] of [['q', query], ['group', category]]) {
-      if (value) url.searchParams.set(key, value);
-      else url.searchParams.delete(key);
-    }
-    if (url.href !== location.href) history.replaceState(history.state, '', url);
-  }
-
-  const search = select('#search');
-  select('[data-search]').addEventListener('click', event => {
-    event.preventDefault();
-    if (search) {
-      search.scrollIntoView();
-      search.querySelector('input').focus();
-    } else select('#finder').showModal();
-  });
-
-  if (search) {
-    const input = search.querySelector('input');
-    const filters = [...search.querySelectorAll('[data-filter]')];
-    const reset = select('#reset');
-    const cards = [...document.querySelectorAll('[data-words]')].map(card => {
-      const link = card.querySelector('.link');
-      return {
-        card, link, path: card.querySelector('.tile').getAttribute('href'),
-        label: link.firstChild.textContent,
-        text: words([card.querySelector('h3').textContent,
-          card.querySelector('p').textContent, card.dataset.words].join(' ')),
-        rows: Object.values(prices).filter(item => item.category === card.id).map(priceWords)
-      };
-    });
-    let group = filters.find(btn => btn.dataset.filter === params.get('group'))?.dataset.filter || '';
-    function filter() {
-      const query = input.value.trim();
-      const terms = words(query);
-      let count = 0;
-      cards.forEach(({card, text, rows, link, label, path}) => {
-        const priced = rows.some(row => matches(row, terms));
-        card.hidden = Boolean(group && !group.split(' ').includes(card.id)) ||
-          !(priced || matches(text, terms));
-        if (card.hidden) return;
-        count++;
-        link.href = queryLink(path, priced ? query : '', priced ? 'prices' : 'tableware');
-        link.firstChild.textContent = query && !priced ? 'Уточнить цену ' : label;
-        card.querySelector('.tile').href = query ? link.href : path;
-      });
-      filters.forEach(btn => btn.setAttribute('aria-pressed', btn.dataset.filter === group));
-      select('.results').textContent = count ? 'Категорий найдено: ' + count :
-        'Совпадений нет. Попробуйте другое название или уточните наличие.';
-      select('#ask-store').hidden = !!count;
-      select('#price-search').hidden = !query;
-      select('#price-search').href = queryLink('price.html', query, 'prices');
-      reset.hidden = !group && !query;
-      syncSearch(query, group);
-    }
-    input.value = initialQuery;
-    input.addEventListener('input', filter);
-    filters.forEach(btn => btn.addEventListener('click', () => {
-      group = btn.dataset.filter;
-      filter();
-    }));
-    reset.addEventListener('click', () => {
-      group = input.value = '';
-      filter();
-      input.focus();
-    });
-    search.hidden = false;
-    filter();
-  }
-
-  const priceTools = select('.price-tools');
-  if (priceTools) {
-    const input = priceTools.querySelector('input');
-    const group = priceTools.querySelector('select');
-    const more = select('.more');
-    const reset = select('.clear-prices');
-    const empty = select('.no-matches');
-    const rows = [...document.querySelectorAll('.sku')].map(row => {
-      const item = prices[row.querySelector('.add').dataset.id];
-      return {row, text: item ? priceWords(item) : words(row.textContent)};
-    });
-    let count = 12;
-    function filter(restart) {
-      if (restart) count = 12;
-      const query = input.value.trim();
-      const terms = words(query);
-      let found = 0;
-      rows.forEach(({row, text}) => {
-        const match = (!group?.value || row.dataset.category === group.value) && matches(text, terms);
-        if (match) found++;
-        row.hidden = !match || found > count;
-      });
-      more.hidden = found <= count;
-      reset.hidden = !query && !group?.value;
-      empty.hidden = !!found;
-      empty.querySelector('a').href = queryLink('catalog.html', query, 'search');
-      select('.matches').textContent = found ? 'Показано ' + Math.min(found, count) + ' из ' + found :
-        'По этим параметрам цен нет.';
-      syncSearch(query, group?.value);
-    }
-    input.value = initialQuery;
-    if (group) {
-      group.value = params.get('group') || '';
-      if (!group.value) group.value = '';
-    }
-    reset.addEventListener('click', () => {
-      input.value = '';
-      if (group) group.value = '';
-      filter(true);
-      input.focus();
-    });
-    input.addEventListener('input', () => filter(true));
-    group?.addEventListener('change', () => filter(true));
-    more.addEventListener('click', () => {
-      const visibleCount = document.querySelectorAll('.sku:not([hidden])').length;
-      count += 24;
-      filter(false);
-      const firstNew = document.querySelectorAll('.sku:not([hidden])')[visibleCount];
-      firstNew?.querySelector('button').focus({preventScroll: true});
-    });
-    priceTools.hidden = false;
-    filter(true);
-  }
-
+  const {items: prices, conditions} = window.priceList;
   const storageKey = 'upakovka.cart.v2';
   const draftKey = storageKey + '.notes';
   const deliveryKey = storageKey + '.delivery';
@@ -171,7 +18,43 @@
   const manual = select('#manual');
   const counter = select('#counter');
   const buttons = [...document.querySelectorAll('[data-add]')];
-  const keyOf = button => button.dataset.id || button.dataset.add;
+  const address = select('#address');
+  const date = select('#delivery-date');
+  const pickup = select('#pickup');
+  const notice = select('.cart-notice');
+  let toastTimer;
+  if (document.body.dataset.metrics === '1' && window.isSecureContext && navigator.doNotTrack !== '1') {
+    document.addEventListener('store:action', ({detail}) => {
+      const action = detail.action === 'search' && !detail.count ? 'empty_search' : detail.action;
+      const view = matchMedia('(max-width:760px)').matches ? 'mobile' : 'desktop';
+      fetch('/api/orders', {method:'POST', headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({action,view}),referrerPolicy:'no-referrer',credentials:'omit',
+        keepalive:true}).catch(() => {});
+    });
+  }
+  const track = (action, count) => document.dispatchEvent(new CustomEvent('store:action', {
+    detail: {action, count, page: current}
+  }));
+  function notify(message) {
+    clearTimeout(toastTimer);
+    notice.hidden = false;
+    select('#cart-status').textContent = message;
+    toastTimer = setTimeout(() => { notice.hidden = true; }, 3500);
+  }
+  const variant = button => button.parentElement.querySelector('.variant input')?.value.trim();
+  const keyOf = button => button.dataset.id || [button.dataset.add, variant(button)].filter(Boolean).join(' · ');
+  function syncDelivery() {
+    pickup.checked = !delivery.checked;
+    select('#delivery-instructions').hidden = !delivery.checked;
+    select('#pickup-hint').hidden = delivery.checked;
+    if (!delivery.checked) address.value = date.value = '';
+  }
+  function clearDraft() {
+    delivery.checked = false;
+    notes.value = '';
+    syncDelivery();
+    saveDraft();
+  }
   const money = cents => (cents / 100).toLocaleString('ru-RU', {
     minimumFractionDigits: cents % 100 ? 2 : 0, maximumFractionDigits: 2
   }) + ' ₽';
@@ -187,8 +70,10 @@
       else sessionStorage.removeItem(draftKey);
       if (items.size && delivery.checked) sessionStorage.setItem(deliveryKey, 'yes');
       else sessionStorage.removeItem(deliveryKey);
+      if (items.size && delivery.checked) sessionStorage.setItem(deliveryKey + '.details', JSON.stringify([address.value,date.value]));
+      else sessionStorage.removeItem(deliveryKey + '.details');
     } catch {
-      feedback.textContent = 'Параметры заказа доступны только на этой странице.';
+      feedback.textContent = 'Параметры запроса доступны только на этой странице.';
     }
   }
 
@@ -197,7 +82,7 @@
       localStorage.setItem(storageKey, JSON.stringify([...items]));
       return true;
     } catch {
-      feedback.textContent = 'Хранение в браузере недоступно. Скопируйте заказ перед переходом на другую страницу.';
+      feedback.textContent = 'Хранение в браузере недоступно. Скопируйте запрос перед переходом на другую страницу.';
       return false;
     }
   }
@@ -214,19 +99,22 @@
     try {
       notes.value = sessionStorage.getItem(draftKey) || '';
       delivery.checked = sessionStorage.getItem(deliveryKey) === 'yes';
+      [address.value, date.value] = JSON.parse(sessionStorage.getItem(deliveryKey + '.details') || '["",""]');
     } catch {
       notes.value = '';
       delivery.checked = false;
     }
+    syncDelivery();
     update();
   }
 
   function update() {
-    if (!items.size && (notes.value || delivery.checked)) {
-      notes.value = '';
-      delivery.checked = false;
-      saveDraft();
+    if (!items.size) {
+      clearDraft();
+      select('#send-cart').reset();
     }
+    select('#dock-count').hidden = !items.size;
+    select('#dock-count').textContent = items.size;
     counter.textContent = items.size;
     counter.hidden = !items.size;
     select('#total').textContent = items.size;
@@ -255,27 +143,51 @@
     let cents = 0, unknown = 0;
     for (const [key, row] of items) {
       const sku = prices[key];
-      if (sku) cents += sku.cents * row.qty;
+      if (sku?.cents != null) cents += sku.cents * row.qty;
       else unknown++;
     }
     select('#sum').textContent = cents ? money(cents) : 'По запросу';
-    select('#unpriced').textContent = unknown ? 'Без цены — ' + unknown +
-      '. В сумму входят только товары с ценой.' : '';
+    select('#unpriced').textContent = unknown && cents ? 'Без цены — ' + unknown + '. Эти позиции в сумму не входят.' : '';
+    const amount = money(cents).replace(' ₽', '\u00a0₽');
     select('#summary').textContent = 'Позиций — ' + items.size + '. ' +
-      (cents ? 'Предварительно — ' + money(cents).replace(' ₽', '\u00a0₽') + '. ' + select('#unpriced').textContent :
-        'Стоимость уточнит магазин.');
+      (!cents ? 'Стоимость уточнит магазин.' : unknown ?
+        'Сумма по товарам с ценой ≈ ' + amount + '. Без цены — ' + unknown + '.' :
+        'Предварительно — ' + amount + '.');
+  }
+
+  function suggestExtras() {
+    const target = select('#extras');
+    target.replaceChildren();
+    const pairs = {cup:'paper',plates:'paper',container:'mayka',tray:'mayka',vest:'fasovka',
+      roll:'mayka',gift:'bags',refuse:'household',stretch:'containers',napkins:'cups'};
+    const selected = new Set([...items].map(([key,row]) => prices[key]?.category ||
+      ({napkins:'paper',cup:'cups',vest:'mayka',container:'containers'})[row.picture]));
+    const next = new Set([...items.values()].map(row => pairs[row.picture]).filter(k => k && !selected.has(k)));
+    target.hidden = !next.size;
+    if (!next.size) return;
+    target.append('Может пригодиться');
+    for (const id of [...next].slice(0,2)) {
+      const [path, name] = window.priceList.sections[id];
+      const link = document.createElement('a');
+      link.textContent = name + ' →';
+      link.href = path + '.html';
+      target.append(link);
+    }
   }
 
   function render() {
     select('#empty').hidden = !!items.size;
     select('#filled').hidden = !items.size;
+    select('#save-list').hidden = !items.size;
+    showLists();
+    suggestExtras();
     lines.replaceChildren();
     for (const [key, row] of items) {
       const sku = prices[key];
       const line = select('#cart-line').content.firstElementChild.cloneNode(true);
       const name = sku?.name || row.name;
       const unit = sku?.unit || row.unit || 'шт.';
-      line.querySelector('strong').textContent = name;
+      line.querySelector('strong').textContent = sku?.title || name;
       const picture = sku?.picture || row.picture;
       if (/^[a-z]+$/.test(picture || '')) line.querySelector('.mini').src = 'img/items/' + picture + '.webp';
       const remove = line.querySelector('.remove');
@@ -286,7 +198,7 @@
         line.remove();
         save();
         update();
-        if (items.size) totals();
+        if (items.size) { totals(); suggestExtras(); }
         else render();
         (neighbor?.querySelector('.remove') || select('#empty a')).focus();
       });
@@ -294,8 +206,8 @@
       const error = line.querySelector('.quantity-error');
       error.id = 'qty-error-' + lines.childElementCount;
       qty.setAttribute('aria-label', 'Количество — ' + name);
-      line.querySelector('small').textContent = sku ? money(sku.cents) + ' / ' + unit :
-        (row.unit ? 'Нет в новом прайсе · уточнить' : 'Цена по запросу');
+      line.querySelector('small').textContent = sku?.cents != null ? money(sku.cents) + ' / ' + unit :
+        (!sku && row.unit ? 'Нет в новом прайсе · уточнить' : 'Цена по запросу');
       const minus = line.querySelector('.minus');
       const plus = line.querySelector('.plus');
       function paint() {
@@ -307,7 +219,7 @@
         error.hidden = valid;
         minus.disabled = !valid || row.qty <= 1;
         plus.disabled = !valid || row.qty >= 999999;
-        line.querySelector('b').textContent = !valid ? '—' : sku ? money(sku.cents * row.qty) : 'Уточнить';
+        line.querySelector('b').textContent = !valid ? '—' : sku?.cents != null ? money(sku.cents * row.qty) : 'Уточнить';
       }
       qty.value = row.qty;
       function change() {
@@ -321,6 +233,13 @@
       qty.addEventListener('input', change);
       minus.addEventListener('click', () => { qty.stepDown(); change(); });
       plus.addEventListener('click', () => { qty.stepUp(); change(); });
+      if (sku?.count) {
+        const batch = document.createElement('button');
+        batch.className = 'batch';
+        batch.textContent = 'Указать ' + sku.count + ' шт.' + (sku.cents == null ? '' : ' · ' + money(sku.cents * sku.count));
+        batch.onclick = () => { qty.value = sku.count; change(); };
+        line.append(batch);
+      }
       paint();
       lines.append(line);
     }
@@ -331,32 +250,33 @@
     return [...items].map(([key, row]) => {
       const sku = prices[key];
       return (sku?.name || row.name) + ' — ' + row.qty + ' ' + quantityUnit(sku?.unit || row.unit || 'шт.', row.qty) +
-        (sku ? ' × ' + money(sku.cents) + ' = ' + money(sku.cents * row.qty) : ' (уточнить цену)');
+        (sku?.cents != null ? ' × ' + money(sku.cents) + ' = ' + money(sku.cents * row.qty) : ' (уточнить цену)');
     });
   }
   function body() {
-    return ['Здравствуйте! Прошу подтвердить точные цены при согласовании заказа.',
+    return ['Здравствуйте! Прошу уточнить наличие и рассчитать стоимость товаров.',
       ...orderLines().map(line => '• ' + line), conditions,
-      [...items.keys()].some(key => prices[key]) ? 'Предварительно по позициям с ценой — ' + select('#sum').textContent : '',
-      delivery.checked ? 'Нужна доставка. Уточните стоимость и срок.' : '',
+      [...items.keys()].some(key => prices[key]?.cents != null) ? 'Предварительно по позициям с ценой — ' + select('#sum').textContent : '',
+      delivery.checked ? 'Нужна доставка. Уточните стоимость и срок.' : 'Самовывоз',
+      delivery.checked && address.value.trim() ? 'Город или район — ' + address.value.trim() : '',
+      delivery.checked && date.value ? 'Желаемая дата — ' + date.value.split('-').reverse().join('.') : '',
       notes.value.trim()].filter(Boolean).join('\r\n');
   }
 
   function changed() {
-    select('#delivery-instructions').hidden = !delivery.checked;
-    notes.placeholder = delivery.checked ? 'Адрес и желаемая дата доставки' : 'Например, нужен счёт для организации';
+    syncDelivery();
     manual.hidden = true;
     manual.value = '';
     feedback.textContent = '';
     const compose = select('#compose');
-    const href = 'mailto:pakety@intercon.ru?subject=' + encodeURIComponent('Заказ упаковки') +
+    const href = 'mailto:pakety@intercon.ru?subject=' + encodeURIComponent('Расчёт стоимости упаковки') +
       '&body=' + encodeURIComponent(body());
     compose.hidden = href.length > 2000;
     if (compose.hidden) compose.removeAttribute('href');
     else compose.href = href;
     select('#show-text').hidden = !compose.hidden;
     select('#mail-hint').textContent = compose.hidden ?
-      'Для длинного заказа скопируйте текст, вставьте его в письмо и отправьте в магазин.' :
+      'Для длинного запроса скопируйте текст, вставьте его в письмо и отправьте в магазин.' :
       'Откройте готовое письмо, проверьте его и нажмите «Отправить» в вашей почте.';
   }
   function stage(review) {
@@ -366,7 +286,7 @@
         line.textContent = text;
         return line;
       }));
-      select('#order-details').open = items.size <= 3;
+      select('#order-details').open = items.size <= 2;
       changed();
     } else {
       feedback.textContent = '';
@@ -374,13 +294,18 @@
       manual.value = '';
       select('#order-lines').replaceChildren();
     }
+    select('#lists').hidden = review;
     select('#basket').hidden = review;
     select('#review').hidden = !review;
-    select('#quote-title').textContent = review ? 'Оформление заказа' : 'Корзина';
+    select('#quote-title').textContent = review ? 'Запрос расчёта' : 'Корзина';
     quote.scrollTop = 0;
     if (quote.open) (review ? select('#back') : select('#checkout')).focus({preventScroll:true});
   }
   function openCart() {
+    notice.hidden = true;
+    select('#accepted').hidden = true;
+    select('#lists').open = false;
+    track('cart', items.size);
     stage(false);
     render();
     quote.showModal();
@@ -390,15 +315,18 @@
     const key = keyOf(button);
     if (items.has(key)) return openCart();
     const picture = button.parentElement.querySelector('.mini').getAttribute('src').split('/').pop().split('.')[0];
-    items.set(key, {name:button.dataset.add, unit:prices[key]?.unit, picture, qty:1});
+    items.set(key, {name:button.dataset.id ? button.dataset.add : key, unit:prices[key]?.unit, picture, qty:1});
     update();
-    select('#cart-status').textContent = 'В корзине позиций — ' + items.size + '. Добавлено — ' + button.dataset.add;
+    track('add',items.size);
+    notify('Добавлено · в корзине ' + items.size);
     if (!save()) {
       const warning = feedback.textContent;
       openCart();
       feedback.textContent = warning;
     }
   }));
+  document.querySelectorAll('.variant input').forEach(field => field.addEventListener('input',update));
+  select('.mobile-dock').hidden = false;
   document.querySelectorAll('[data-request]').forEach(button => button.addEventListener('click', openCart));
   select('.cart-button').hidden = false;
   select('#checkout').addEventListener('click', () => {
@@ -408,8 +336,14 @@
       invalid.scrollIntoView({block:'center'});
       return;
     }
+    track('checkout',items.size);
     stage(true);
   });
+  select('#write').onclick = () => {
+    const action = select('#compose').hidden ? select('#show-text') : select('#compose');
+    action.focus({preventScroll:true});
+    action.scrollIntoView({block:'center'});
+  };
   select('#continue').addEventListener('click', () => quote.close());
   select('#back').addEventListener('click', () => stage(false));
   function updateDraft() {
@@ -417,7 +351,11 @@
     saveDraft();
   }
   notes.addEventListener('input', updateDraft);
-  delivery.addEventListener('change', updateDraft);
+  [delivery, pickup].forEach(field => field.addEventListener('change',() => {
+    updateDraft();
+    if (delivery.checked) track('delivery',items.size);
+  }));
+  [address, date].forEach(field => field.addEventListener('input',updateDraft));
   function showText(message) {
     feedback.textContent = message;
     manual.value = body();
@@ -429,16 +367,248 @@
     showText('Скопируйте текст и отправьте на pakety@intercon.ru.');
   });
   select('#compose').addEventListener('click', () => {
-    feedback.textContent = 'Если почта не открылась, скопируйте заказ.';
+    track('mail',items.size);
+    feedback.textContent = 'Если почта не открылась, скопируйте запрос.';
   });
   select('#copy').addEventListener('click', async () => {
     try {
       await navigator.clipboard.writeText(body());
-      feedback.textContent = 'Заказ скопирован. Вставьте его в письмо на pakety@intercon.ru.';
+      track('copy',items.size);
+      feedback.textContent = 'Запрос скопирован. Вставьте его в письмо на pakety@intercon.ru.';
     } catch {
       showText('Скопируйте выделенный текст и вставьте в письмо на pakety@intercon.ru.');
     }
   });
+  // Only product rows belong to a reusable list. Never save contacts or prices here.
+  const listKey = storageKey + '.lists';
+  const lists = new Map();
+  try {
+    for (const [title, rows] of JSON.parse(localStorage.getItem(listKey) || '[]')) {
+      if (typeof title === 'string' && Array.isArray(rows) && rows.every(([id,row]) =>
+        typeof id === 'string' && typeof row.name === 'string' &&
+        Number.isInteger(row.qty) && row.qty > 0 && row.qty <= 999999)) lists.set(title, rows);
+    }
+  } catch { /* Optional local lists */ }
+  function persistLists() {
+    try { localStorage.setItem(listKey,JSON.stringify([...lists])); return true; }
+    catch { feedback.textContent = 'Не удалось сохранить список в браузере.'; return false; }
+  }
+  function showLists() {
+    const target = select('#saved-lists');
+    target.replaceChildren();
+    select('#lists').hidden = !items.size && !lists.size;
+    for (const [title, rows] of lists) {
+      const row = document.createElement('div');
+      const load = document.createElement('button');
+      load.textContent = 'Добавить «' + title + '» (' + rows.length + ')';
+      load.onclick = () => {
+        if (lines.querySelector('input:invalid')) return lines.querySelector('input:invalid').focus();
+        for (const [id, item] of rows) if (!items.has(id)) items.set(id, {...item});
+        const stored = save();
+        update();
+        render();
+        if (stored) feedback.textContent = 'Список добавлен. Количество ранее выбранных товаров сохранено.';
+        select('#lists').open = false;
+        track('repeat',rows.length);
+      };
+      const remove = document.createElement('button');
+      remove.textContent = 'Удалить';
+      remove.setAttribute('aria-label','Удалить список ' + title);
+      remove.onclick = () => {
+        if (!confirm('Удалить список «' + title + '»?')) return;
+        lists.delete(title);
+        if (!persistLists()) lists.set(title,rows);
+        showLists();
+      };
+      row.append(load,remove);
+      target.append(row);
+    }
+  }
+  select('#save-list').onsubmit = event => {
+    event.preventDefault();
+    const input = event.target.querySelector('input');
+    const title = input.value.trim();
+    if (!title || !items.size) return;
+    if (lines.querySelector('input:invalid')) return lines.querySelector('input:invalid').focus();
+    if (lists.has(title) && !confirm('Обновить список «' + title + '»?')) return;
+    const previous = lists.get(title);
+    lists.set(title, [...items].map(([id,row]) => [id, {...row}]));
+    if (!persistLists()) {
+      if (previous) lists.set(title,previous);
+      else lists.delete(title);
+      return;
+    }
+    input.value = '';
+    showLists();
+    feedback.textContent = 'Список сохранён в этом браузере.';
+  };
+
+  const kits = select('.kits');
+  if (kits) {
+    const bundles = {
+      'Для кофейни': [['Стаканы для кофе','cup'],['Размешиватели','forks'],['Бумажные салфетки','napkins']],
+      'Для доставки еды': [['Контейнеры с крышкой','container'],['Столовые приборы','forks'],['Пакеты с ручками','handle']],
+      'Для пикника': [['Тарелки','plates'],['Стаканы','cup'],['Вилки','forks'],['Мешки для мусора','refuse']],
+      'Для офиса': [['Бумажные полотенца','towels'],['Мешки для мусора','refuse'],['Перчатки','gloves']],
+      'Для кондитера': [['Тортницы','cake'],['Пергамент','parchment'],['Упаковка для маффинов','container']],
+      'Для подарка': [['Подарочные пакеты','gift'],['Упаковочная лента','ribbon']],
+      'Для отправки': [['Упаковочный скотч','tape'],['Стрейч-плёнка','stretch'],['Пакеты с клапаном','envelope']]
+    };
+    const products = kits.querySelector('.kit-items');
+    for (const [title, goods] of Object.entries(bundles)) {
+      const button = document.createElement('button');
+      button.textContent = title;
+      button.setAttribute('aria-pressed','false');
+      kits.querySelector('.kit-options').append(button);
+      button.onclick = () => {
+        for (const other of kits.querySelectorAll('.kit-options button')) other.setAttribute('aria-pressed',other === button);
+        products.replaceChildren();
+        const fields = goods.map(([name,picture]) => {
+          const label = document.createElement('label');
+          const input = document.createElement('input');
+          input.type = 'checkbox';
+          const image = new Image(40,40);
+          image.alt = '';
+          image.src = 'img/items/' + picture + '.webp';
+          label.append(input,image,name);
+          products.append(label);
+          return {input,name,picture};
+        });
+        const add = document.createElement('button');
+        add.className = 'btn dark';
+        add.textContent = 'Добавить выбранное';
+        add.disabled = true;
+        products.onchange = () => { add.disabled = !fields.some(f => f.input.checked); };
+        add.onclick = () => {
+          for (const {input,name,picture} of fields) {
+            if (!input.checked) continue;
+            const key = name + ' · ' + title;
+            if (!items.has(key)) items.set(key,{name:key,qty:1,picture});
+          }
+          update();
+          openCart();
+          save();
+          track('kit',items.size);
+        };
+        products.append(add);
+      };
+    }
+  }
+  const business = select('#send-business');
+  if (business) {
+    business.hidden = false;
+    const mail = select('#business-mail');
+    mail.onclick = () => track('proposal_mail',0);
+    const copy = select('#business-copy');
+    const text = business.querySelector('[readonly]');
+    const message = () => ['Здравствуйте! Прошу подготовить коммерческое предложение.',
+      ...['goods','name','contact'].map(key => business.elements[key].value.trim())].filter(Boolean).join('\r\n');
+    function refresh() {
+      const href = 'mailto:pakety@intercon.ru?subject=' + encodeURIComponent('Запрос предложения') +
+        '&body=' + encodeURIComponent(message());
+      mail.hidden = href.length > 2000;
+      if (mail.hidden) mail.removeAttribute('href');
+      else mail.href = href;
+      text.hidden = true;
+      business.querySelector('[role=status]').textContent = mail.hidden ?
+        'Скопируйте запрос и отправьте на pakety@intercon.ru.' : 'В почтовом приложении прикрепите файл к письму и нажмите «Отправить».';
+    }
+    business.addEventListener('input',refresh);
+    copy.hidden = false;
+    copy.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(message());
+        business.querySelector('[role=status]').textContent = 'Скопировано. Вставьте в письмо на pakety@intercon.ru.';
+      } catch {
+        text.value = message();
+        text.hidden = false;
+        text.select();
+      }
+    };
+    refresh();
+  }
+
+  const direct = document.body.dataset.orders === 'api' && window.isSecureContext;
+  function enableSending(form, isCart) {
+    form.hidden = false;
+    const name = form.elements.namedItem('name');
+    const {contact, file, goods} = form.elements;
+    contact.required = true;
+    const button = form.querySelector('button[type=submit],button:not([type])');
+    const status = form.querySelector('[role=status]');
+    button.hidden = false;
+    if (file) {
+      file.closest('label').hidden = false;
+      file.closest('label').append(' Один лист, до 500 строк и 20 столбцов. Магазин получит значения ячеек.');
+    }
+    form.onsubmit = async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const source = file?.files[0];
+      if (!isCart && !goods.value.trim() && !source) {
+        status.textContent = 'Укажите товары или приложите спецификацию.';
+        return;
+      }
+      if (source && (source.size > 1048576 || !/\.xlsx$/i.test(source.name))) {
+        status.textContent = 'Выберите файл XLSX размером до 1 МБ.';
+        return;
+      }
+      const payload = {name:name.value,contact:contact.value,
+        body:isCart ? body() : 'Запрос коммерческого предложения\n' + goods.value.trim()};
+      button.disabled = true;
+      status.textContent = 'Отправляем заявку…';
+      try {
+        if (source) {
+          payload.file = await new Promise((resolve,reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result.split(',')[1]);
+            reader.onerror = reject;
+            reader.readAsDataURL(source);
+          });
+        }
+        const reply = await fetch('/api/orders', {method:'POST',headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(payload),signal:AbortSignal.timeout(25000)});
+        const result = await reply.json();
+        if (!reply.ok || !/^[0-9A-F]{10}$/.test(result.number)) {
+          status.textContent = result.error || 'Отправку подтвердить не удалось. Позвоните в магазин или отправьте письмо.';
+          return;
+        }
+        track(isCart ? 'submitted' : 'proposal',isCart ? items.size : 0);
+        const receipt = 'Заявка №' + result.number + ' передана в почту магазина.';
+        if (isCart) {
+          if (payload.body === body()) {
+            items.clear();
+            save();
+            update();
+            clearDraft();
+            form.reset();
+            stage(false);
+            render();
+            select('#empty').hidden = true;
+            select('#accepted').hidden = false;
+            select('#accepted h3').textContent = receipt;
+            status.textContent = '';
+          } else {
+            feedback.textContent = receipt + ' Изменения после отправки остались в корзине.';
+          }
+        } else {
+          form.reset();
+          form.dispatchEvent(new Event('input'));
+          status.textContent = receipt;
+        }
+      } catch {
+        status.textContent = 'Отправку подтвердить не удалось. Уточните по телефону или отправьте письмо.';
+      } finally { button.disabled = false; }
+    };
+  }
+  if (business) business.onsubmit = event => event.preventDefault();
+  if (direct) {
+    enableSending(select('#send-cart'),true);
+    if (business) enableSending(business,false);
+  }
+  for (const link of document.querySelectorAll('a[href^="tel:"]')) {
+    link.addEventListener('click', () => track('phone', items.size));
+  }
   window.addEventListener('pageshow', event => {
     if (event.persisted) {
       restore();

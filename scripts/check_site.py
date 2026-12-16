@@ -5,6 +5,8 @@ from pathlib import Path
 from urllib.parse import urlsplit, unquote
 import json
 import re
+import shutil
+import sys
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,6 +96,11 @@ for name, page in pages.items():
     for key in ['og:description','og:image','og:image:alt','twitter:card','twitter:image']:
         check(bool(page.metas.get(key)), 'missing '+key)
     raw = page.path.read_text()
+    check('href="privacy.html"' in raw and 'href="contacts.html#seller"' in raw
+          and 'href="delivery.html#returns"' in raw, 'missing customer information')
+    check('<iframe' not in raw and 'http://upakovka-vrn.ru' not in raw,
+          'unexpected embedded content or insecure site URL')
+    check('Оформить заказ' not in raw, 'catalogue must request a quote')
     for placeholder in ['example.com', 'denis@mail.ru', 'https://t.me/"', 'https://wa.me/"']:
         check(placeholder not in raw, 'placeholder '+placeholder)
     for text in page.json_texts:
@@ -149,3 +156,23 @@ for ref in re.findall(r'url\(["\']?([^"\')]+)',css):
 if errors:
     raise SystemExit('\n'.join(errors))
 print(f'PASS: {len(pages)} pages; HTML nesting, local links and anchors, images, unique metadata, JSON-LD, sitemap, static header/footer.')
+
+# Only send public assets to the web root. Cart suggestions also load icons by name.
+if sys.argv[1:2] == ['--stage']:
+    output = Path(sys.argv[2])
+    output.mkdir(exist_ok=False)
+    public = set(pages) | {'robots.txt', 'sitemap.xml', 'favicon.svg', 'css/style.css',
+                           'js/header-nav.js', 'js/prices.js', 'js/shop.js', 'js/search.js',
+                           'fonts/Manrope-LICENSE.txt', 'fonts/manrope-cyrillic-wght-normal.woff2',
+                           'fonts/manrope-latin-wght-normal.woff2', 'img/logo.svg'}
+    public.update(f'img/items/{p.name}' for p in (ROOT / 'img/items').glob('*.webp'))
+    for page in pages.values():
+        public.update(re.findall(r'img/shop/[a-z-]+\.(?:webp|png)', page.path.read_text()))
+    for name in sorted(public):
+        source = ROOT / name
+        if source.resolve() != source or not source.is_file():
+            raise SystemExit(f'Unexpected public file: {name}')
+        target = output / name
+        target.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(source, target)
+    print(f'PASS: {len(public)} public files staged in {output}')

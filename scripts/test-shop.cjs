@@ -3,7 +3,7 @@ const assert = require('node:assert/strict');
 const path = require('node:path');
 const fs = require('node:fs');
 const playwright = require('playwright-core');
-const root = path.resolve(__dirname, '..');
+const root = process.env.SHOP_TEST_ROOT || path.resolve(__dirname, '..');
 const origin = 'http://localhost:8230';
 const engine = process.argv[2] || 'chromium';
 
@@ -50,7 +50,10 @@ async function run(browser) {
   page.on('pageerror', error => errors.push(error.message));
   await page.context().route('**/*', route => {
     const url = new URL(route.request().url());
-    if (url.origin !== origin) return route.fulfill({body: ''});
+    if (url.origin !== origin) {
+      errors.push('Unexpected request to ' + url.origin);
+      return route.fulfill({body: ''});
+    }
     const file = path.resolve(root, url.pathname.slice(1) || 'index.html');
     if (!file.startsWith(root + path.sep) || !fs.existsSync(file)) {
       errors.push(url.pathname);
@@ -68,7 +71,13 @@ async function run(browser) {
   };
 
   if (process.argv.includes('--full')) await checkPages(page);
-  const notice = 'Цены на сайте примерные. Точные цены подтвердим при согласовании заказа.';
+  const notice = 'Уточним наличие, количество и цену. Запрос не резервирует товар.';
+  await go('contacts.html');
+  assert(await page.isVisible('#seller'));
+  await click('footer a[href="privacy.html"]');
+  assert.match(await page.innerText('main'), /Политика обработки персональных данных/);
+  await click('footer a[href="delivery.html#returns"]');
+  assert.match(await page.innerText('#returns'), /14 дней/);
   await go('index.html');
   await click('.delivery-link');
   await page.waitForURL(/delivery.html#delivery$/);
@@ -99,7 +108,7 @@ async function run(browser) {
   assert.equal(await query.inputValue(), 'zip-lock 4х6');
   assert.equal(await results.count(), 1);
   assert.match(await results.innerText(), /4 × 6/);
-  await click('[data-search]');
+  await click('header [data-search]');
   await page.fill('#finder input', 'крепыш 120л');
   await click('#finder .btn');
   await page.waitForURL(/catalog.html\?q=/);
@@ -114,7 +123,7 @@ async function run(browser) {
   assert.equal(new URL(page.url()).search, '');
   await query.fill('крепыш 120 л');
   await click('.sku:visible .add');
-  await click('.floating');
+  await click('.mobile-dock [data-request]');
 
   for (const value of ['0', '-1', '1.5', '1000000', '']) {
     await quantity.fill(value);
@@ -136,9 +145,9 @@ async function run(browser) {
   await page.setViewportSize({width: 390, height: 844});
   await quantity.fill('2');
   assert((await page.innerText('.cart-actions')).includes(notice));
-  assert.equal(await page.innerText('#sum'), '134 ₽');
+  assert.equal(await page.innerText('#sum'), 'По запросу');
   await click('#checkout');
-  assert.match(await page.innerText('#review'), /КРЕПЫШ.*2 рулона.*134 ₽/);
+  assert.match(await page.innerText('#review'), /КРЕПЫШ.*2 рулона.*уточнить цену/);
   assert((await page.innerText('#review')).includes(notice));
   const mailBody = async () => new URL(await page.getAttribute('#compose', 'href')).searchParams.get('body');
   assert(!await page.isChecked('#delivery-request'));
@@ -146,32 +155,41 @@ async function run(browser) {
   await click('#delivery-request');
   assert(await page.isVisible('#delivery-instructions'));
   assert.match(await mailBody(), /Нужна доставка/);
-  await page.fill('#notes', 'Воронеж, тестовый адрес');
+  await page.fill('#address', 'Воронеж, тестовый адрес');
+  await page.fill('#delivery-date','2027-01-19');
   assert.match(await mailBody(), /тестовый адрес/);
-  assert.equal(await page.textContent('#sum'), '134 ₽');
+  assert.equal(await page.textContent('#sum'), 'По запросу');
   await snapshot('delivery-request');
   await page.fill('#notes', 'Нужен счёт');
   await page.keyboard.press('Escape');
   await go('odnorazovaya-posuda.html');
   await page.locator('.rows .add').first().click();
-  await click('.floating');
+  await click('.mobile-dock [data-request]');
   await click('#checkout');
   assert.equal(await page.inputValue('#notes'), 'Нужен счёт');
   assert(await page.isChecked('#delivery-request'));
-  await click('#delivery-request');
+  assert.equal(await page.inputValue('#address'),'Воронеж, тестовый адрес');
+  await click('#pickup');
+  assert.doesNotMatch(await mailBody(), /тестовый адрес|19.01.2027/);
   assert.doesNotMatch(await mailBody(), /Нужна доставка/);
-  assert.match(await page.innerText('#summary'), /Без цены — 1/);
+  assert.match(await page.innerText('#summary'), /Стоимость уточнит магазин/);
   const draft = new URL(await page.getAttribute('#compose', 'href')).searchParams.get('body');
-  assert(draft.includes('точные цены при согласовании заказа'));
-  for (const part of ['Нужен счёт', '134 ₽', 'уточнить цену', 'КРЕПЫШ']) assert(draft.includes(part));
+  assert(draft.includes('уточнить наличие и рассчитать стоимость товаров'));
+  for (const part of ['Нужен счёт', 'уточнить цену', 'КРЕПЫШ']) assert(draft.includes(part));
+  assert.doesNotMatch(draft, /₽|НДС|NaN/);
+  assert(await page.isVisible('#review a[href="privacy.html"]'));
   await snapshot('review');
+  await click('#write');
+  assert(await page.locator('#compose').evaluate(node => node === document.activeElement));
   await click('#delivery-request');
   await page.fill('#notes', 'Я'.repeat(650));
   assert.equal(await page.getAttribute('#compose', 'href'), null);
+  await click('#write');
+  assert(await page.locator('#show-text').evaluate(node => node === document.activeElement));
   await click('#show-text');
   assert((await page.inputValue('#manual')).includes('Я'.repeat(650)));
   assert.match(await page.inputValue('#manual'), /Нужна доставка/);
-  await click('#delivery-request');
+  await click('#pickup');
   assert(!await page.isVisible('#manual'));
   await page.fill('#notes', 'Счёт');
   assert(await page.isVisible('#compose'));
@@ -186,6 +204,120 @@ async function run(browser) {
   assert(await page.isVisible('#empty'));
   assert.equal(await page.inputValue('#notes'), '');
   assert(!await page.isChecked('#delivery-request'));
+  await go('catalog.html');
+  for (const [q,key] of [
+    ['стаканчики','cups'],['одноразовые стаканы','cups'],['стаканы для кофе','cups'],
+    ['кофе','cups'],['скотч','tape'],['салфетки','paper'],['фольга','film'],
+    ['контейнер 500 мл','containers'],['коробки для торта','containers'],['пищевая пленка','film']
+  ]) {
+    await page.fill('#search input',q);
+    assert(await page.isVisible('#'+key), q);
+    if (['скотч','кофе'].includes(q)) assert.equal(await page.locator('.listing .card:visible').count(),1);
+  }
+  await page.fill('#search input','стаканы 200 мл');
+  await click('#cups .link');
+  await page.waitForURL(/posuda.html.*#tableware/);
+  const option = page.locator('.variant input').first();
+  assert.equal(await option.inputValue(),'200 мл');
+  await snapshot('cups');
+  await page.locator('.rows .add').first().click();
+  await option.fill('500 мл');
+  await page.locator('.rows .add').first().click();
+  await click('.mobile-dock [data-request]');
+  assert.equal(await page.locator('.cart-line').count(),2);
+  await quantity.fill('50');
+  await click('#lists summary');
+  await page.fill('#save-list input','Кофейня');
+  await click('#save-list button');
+  await click('#checkout');
+  assert.match(await mailBody(),/200 мл — 50 шт/);
+  assert.match(await mailBody(),/500 мл — 1 шт/);
+  await click('#back');
+  await page.locator('.remove').first().click();
+  await click('.remove');
+  await page.keyboard.press('Escape');
+  await go('index.html');
+  await click('.mobile-dock [data-request]');
+  await click('#lists summary');
+  await page.locator('#saved-lists button').first().click();
+  assert.equal(await quantity.inputValue(),'50');
+  await page.locator('.remove').first().click();
+  await click('.remove');
+  await page.keyboard.press('Escape');
+  await click('.kit-options button:first-child');
+  assert(await page.locator('.kit-items button').isDisabled());
+  await page.locator('.kit-items input').first().check();
+  await click('.kit-items button');
+  assert.equal(await page.locator('.cart-line').count(),1);
+  await click('.remove');
+  await page.keyboard.press('Escape');
+  await go('price.html');
+  for (const q of ['скотч','кофе','салфетки']) {
+    await query.fill(q);
+    assert.equal(await results.count(),0);
+  }
+  await query.fill('пакеты 60 л');
+  assert.equal(await results.count(),4);
+  await click('.clear-prices');
+  await page.selectOption('.price-tools select','musor');
+  await page.selectOption('.facets [aria-label="Объём"]','60 л');
+  assert.equal(await results.count(),4);
+  await results.nth(0).locator('.compare input').check();
+  await results.nth(1).locator('.compare input').check();
+  await click('#comparison summary');
+  assert.equal(await page.locator('#comparison article').count(),2);
+  await go('price.html?q=майка+сердце+27х47');
+  assert.match(await results.innerText(),/По запросу/);
+  assert.doesNotMatch(await results.innerText(), /₽|NaN/);
+  await snapshot('pack');
+  await click('.sku:visible .add');
+  await click('.mobile-dock [data-request]');
+  await click('.batch');
+  assert.equal(await quantity.inputValue(),'100');
+  assert.equal(await page.innerText('#sum'),'По запросу');
+  await snapshot('basket');
+  await page.keyboard.press('Escape');
+  // A fresh sheet must restore amounts, including for previously saved rows.
+  const priceScript = '**/js/prices.js*';
+  await page.route(priceScript, route => route.fulfill({contentType:'application/javascript',
+    body:fs.readFileSync(path.join(root,'js/prices.js'),'utf8') +
+      '\nfor (const item of Object.values(window.priceList.items)) item.cents = 135;'}));
+  await go('index.html');
+  await click('.mobile-dock [data-request]');
+  assert.equal(await page.innerText('#sum'), '135 ₽');
+  await click('#checkout');
+  assert.match(await mailBody(), /135 ₽/);
+  await page.unroute(priceScript);
+  // Simulate deployment configuration and a failed request followed by an acknowledgement.
+  let fail = true;
+  await page.route('**/api/orders', route => {
+    const data = route.request().postDataJSON();
+    assert(data.contact && data.body);
+    return route.fulfill({status:fail ? 503 : 201,json:fail ? {} : {number:'ABC1234567'}});
+  });
+  await page.route(/\/(business|index)\.html$/, route => {
+    const html = fs.readFileSync(path.join(root,new URL(route.request().url()).pathname.slice(1)),'utf8');
+    return route.fulfill({contentType:'text/html',body:html.replace('data-orders="email"', 'data-orders="api"')});
+  });
+  await go('index.html');
+  await click('.mobile-dock [data-request]');
+  await click('#checkout');
+  assert(!await page.locator('#send-cart input[name=name]').evaluate(input => input.required));
+  await page.fill('#send-cart input[name=contact]','test@example.org');
+  await click('#send-cart button');
+  await page.waitForFunction(()=>document.querySelector('#send-cart [role=status]').textContent.includes('не удалось'));
+  assert.equal(await page.innerText('#sum'),'По запросу');
+  fail = false;
+  await click('#send-cart button');
+  await page.locator('#accepted').waitFor();
+  assert.match(await page.innerText('#accepted'), /ABC1234567/);
+  await go('business.html');
+  await page.fill('[name=goods]','Счёт за 50 стаканов');
+  await page.fill('#send-business input[name=name]','Тест');
+  await page.fill('#send-business input[name=contact]','test@example.org');
+  await click('#send-business button[type=submit]');
+  await page.waitForFunction(()=>document.querySelector('#send-business [role=status]').textContent.includes('ABC1234567'));
+  console.log(engine,'PASS intent, distinct sizes, repeat purchase, bundles, comparison, unit pricing, simulated submissions');
   await page.route('**/js/prices.js*', route => route.fulfill({contentType:'application/javascript', body:''}));
   await go('price.html');
   assert(await page.isVisible('.order-fallback a[href^="tel:"]'));

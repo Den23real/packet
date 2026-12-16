@@ -20,13 +20,18 @@ jobs:
           python-version: '3.12'
 
       - name: Rebuild storefront and validate price list
+        env:
+          SHOP_METRICS: ${{ vars.SHOP_METRICS }}
+          SHOP_DIRECT: ${{ vars.SHOP_DIRECT }}
         run: |
           python -m pip install -r scripts/requirements.txt
           python scripts/test_pricing.py
+          python server/test_orders.py
           python scripts/build.py
-          python scripts/check_site.py
+          python scripts/check_site.py --stage "$RUNNER_TEMP/storefront"
           node scripts/check-navigation.cjs
           node --check js/shop.js
+          node --check js/search.js
 
       - name: Setup SSH
         env:
@@ -60,7 +65,8 @@ jobs:
             --exclude ".venv" \
             --exclude "__pycache__" \
             --exclude "price/" \
+            --exclude "server/" \
             --exclude ".idea" \
             --exclude "__MACOSX" \
             --exclude ".DS_Store" \
-            ./ "${SSH_USER}@${SSH_HOST}:${TARGET_DIR}/"
+            "$RUNNER_TEMP/storefront/" "${SSH_USER}@${SSH_HOST}:${TARGET_DIR}/"
