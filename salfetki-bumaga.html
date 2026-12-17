@@ -23,7 +23,7 @@
   <meta name="twitter:image" content="https://upakovka-vrn.ru/img/shop/paper.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/shop/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=fca80e8cb978">
+  <link rel="stylesheet" href="css/style.css?v=fcec65ded21a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -125,8 +125,8 @@
   </script>
   <script src="js/header-nav.js" defer></script>
   <script src="js/prices.js?v=228227b9c1d4" defer></script>
-  <script src="js/search.js?v=a4c032b7c21e" defer></script>
-  <script src="js/shop.js?v=efca5dfeec71" defer></script>
+  <script src="js/search.js?v=dda6640642f4" defer></script>
+  <script src="js/shop.js?v=dd8cf3b84858" defer></script>
 </head>
 <body data-orders="email" data-metrics="0">
 <a class="skip" href="#main">К содержанию</a>
@@ -269,7 +269,8 @@
       <div id="delivery-instructions" hidden>
         <p>Доставка оплачивается отдельно. Стоимость и срок согласуем с вами.</p>
         <label>Город или район<input id="address" maxlength="100" autocomplete="off" placeholder="Без улицы и номера дома"></label>
-        <label>Желаемая дата<input type="date" id="delivery-date"></label>
+        <label>Желаемая дата (необязательно)<input type="date" id="delivery-date"></label>
+        <p id="date-error" hidden><span id="date-message" role="alert">Выберите сегодняшнюю или более позднюю дату.</span> <button type="button" id="clear-date">Убрать дату</button></p>
       </div>
       <a class="phone" href="tel:+74732222005"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg>+7 (473) 222-20-05</a>
       <p class="terms">Можно позвонить и назвать товары. Пн–Пт 9:00–18:00, Сб 9:00–14:00.</p>
@@ -295,7 +296,7 @@
 <dialog id="finder" aria-labelledby="find-title">
   <form method="dialog"><button class="tool" aria-label="Закрыть"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
   <h2 id="find-title">Поиск по каталогу</h2>
-  <form action="catalog.html" class="searchbar"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="Название или размер" placeholder="Название или размер" maxlength="100" autofocus>
+  <form action="catalog.html" class="searchbar"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="Название или размер" placeholder="Товар или размер" maxlength="100" enterkeyhint="search" autofocus>
   <button class="btn dark">Найти</button></form>
   <div class="suggestions" aria-live="polite"></div>
   <p>Например, «zip-lock», «мешки 120 л» или «пергамент».</p>

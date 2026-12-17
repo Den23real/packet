@@ -32,6 +32,7 @@
     .replace(/(\d),(?=\d)/g, '$1.')
     .replace(/(\d)\s*(см|мм|м)?\s*[xх×*]\s*(?=\d)/g, '$1$2x')
     .replace(/(\d)\s*(литр(?:а|ов)?|миллилитр(?:а|ов)?)(?![а-я])/g, (_, n, u) => n + (u.startsWith('м') ? 'мл' : 'л'))
+    .replace(/(\d)\s*мк[рм]?(?![а-я])/g, '$1мкм')
     .replace(/(\d)\s+(?=(?:мл|л|см|мм|мкм|м|шт|кг)(?![а-я]))/g, '$1')
     .replace(/зип[ -]?лок|zip[ -]?lock/g, 'ziplock')
     .match(/[а-яa-z0-9]+(?:\.\d+[а-яa-z0-9]*)*/g) || [])
@@ -45,9 +46,15 @@
     cups:'стаканчики одноразовые стаканы кофе', containers:'коробка торт контейнер крышка',
     musor:'пакеты для мусора', fasovka:'зип замок', tape:'скотч', film:'пищевая пленка'
   };
+  // Only disambiguate a single generic word. Both also occur in printed bag designs.
+  function relevantCategory(key, terms) {
+    if (terms.length !== 1) return true;
+    if (terms[0] === 'скотч') return key === 'tape';
+    if (terms[0] === 'кофе') return key !== 'bags';
+    return true;
+  }
   function categoryMatch(key, tokens, terms) {
-    if (terms.includes('скотч') && !terms.includes('пакет') && key !== 'tape') return false;
-    if (terms.includes('кофе') && key === 'bags' && !terms.includes('пакет')) return false;
+    if (!relevantCategory(key, terms)) return false;
     return matches(tokens, terms.filter(term => {
       if (key !== 'containers' || !/^\d+мл$/.test(term)) return true;
       const ml = parseInt(term);
@@ -61,11 +68,10 @@
     const synonyms = {zip:'пакеты с замком зип', refuse:'пакеты мешки для мусора',
       sack:'пакеты мешки для мусора', stretch:'пленка', cake:'коробка торт'};
     const label = ['bags','fasovka','mayka'].includes(item.category) ? categories[item.category] : '';
-    return words([label, item.name, synonyms[item.picture], item.unit].join(' '));
+    return words([label, item.name, item.fields?.['Толщина'], synonyms[item.picture], item.unit].join(' '));
   }
   function itemMatch(item, tokens, terms) {
-    if (terms.includes('скотч') && !terms.includes('пакет') && item.category !== 'tape') return false;
-    if (terms.includes('кофе') && item.category === 'bags' && !terms.includes('пакет')) return false;
+    if (!relevantCategory(item.category, terms)) return false;
     if (terms.includes('пакет') && terms.some(t => /^\d+л$/.test(t)) && item.category !== 'musor') return false;
     return matches(tokens, terms);
   }
@@ -183,15 +189,20 @@
   if (variants.length && location.hash === '#tableware' && initialQuery) {
     const terms = words(initialQuery);
     const ranked = variants.map(field => {
-      const title = field.closest('.item-info').querySelector('h3').textContent;
+      const info = field.closest('.item-info');
+      const title = info.querySelector('h3').textContent;
       const tokens = words(title + ' ' + (title === 'Тортницы' ? 'коробка' : ''));
+      // Read fields separately: textContent of the parent joins "пакеты" and "20 л".
+      const description = words(info.querySelector('p').textContent);
+      const option = [...(field.list?.options || [])].find(o =>
+        terms.some(t => /\d/.test(t) && words(o.value).includes(t)));
       const score = terms.filter(t => matches(tokens, [t])).length * 3 +
-        terms.filter(t => matches(words(field.closest('.item-info').textContent), [t])).length;
-      return {field, score};
+        terms.filter(t => matches(description, [t])).length + (option ? 2 : 0);
+      return {field, score, option};
     }).sort((a,b) => b.score - a.score);
     const best = ranked[0];
     if (best.score > 0) {
-      const option = [...(best.field.list?.options || [])].find(o => terms.some(t => /\d/.test(t) && words(o.value).includes(t)));
+      const {option} = best;
       best.field.value = option && !terms.some(t => ['кофе','горяч','холод'].some(prefix => t.startsWith(prefix))) ?
         option.value : initialQuery.slice(0,80);
       best.field.closest('.rows>div').classList.add('matched-variant');

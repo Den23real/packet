@@ -20,6 +20,7 @@
   const buttons = [...document.querySelectorAll('[data-add]')];
   const address = select('#address');
   const date = select('#delivery-date');
+  const shopDay = new Intl.DateTimeFormat('sv-SE', {timeZone:'Europe/Moscow'});
   const pickup = select('#pickup');
   const notice = select('.cart-notice');
   let toastTimer;
@@ -43,11 +44,29 @@
   }
   const variant = button => button.parentElement.querySelector('.variant input')?.value.trim();
   const keyOf = button => button.dataset.id || [button.dataset.add, variant(button)].filter(Boolean).join(' · ');
+  function validateDate() {
+    date.min = shopDay.format(new Date());
+    const valid = !delivery.checked || date.validity.valid;
+    date.setAttribute('aria-invalid', String(!valid));
+    if (valid) date.removeAttribute('aria-describedby');
+    else date.setAttribute('aria-describedby','date-message');
+    select('#date-error').hidden = valid;
+    return valid;
+  }
+  // The dialog may have been left open overnight.
+  function readyToSend() {
+    if (validateDate()) return true;
+    changed();
+    date.focus();
+    date.scrollIntoView({block:'center'});
+    return false;
+  }
   function syncDelivery() {
     pickup.checked = !delivery.checked;
     select('#delivery-instructions').hidden = !delivery.checked;
     select('#pickup-hint').hidden = delivery.checked;
     if (!delivery.checked) address.value = date.value = '';
+    validateDate();
   }
   function clearDraft() {
     delivery.checked = false;
@@ -70,7 +89,7 @@
       else sessionStorage.removeItem(draftKey);
       if (items.size && delivery.checked) sessionStorage.setItem(deliveryKey, 'yes');
       else sessionStorage.removeItem(deliveryKey);
-      if (items.size && delivery.checked) sessionStorage.setItem(deliveryKey + '.details', JSON.stringify([address.value,date.value]));
+      if (items.size && delivery.checked) sessionStorage.setItem(deliveryKey + '.details', JSON.stringify([address.value,date.validity.valid ? date.value : '']));
       else sessionStorage.removeItem(deliveryKey + '.details');
     } catch {
       feedback.textContent = 'Параметры запроса доступны только на этой странице.';
@@ -259,7 +278,7 @@
       [...items.keys()].some(key => prices[key]?.cents != null) ? 'Предварительно по позициям с ценой — ' + select('#sum').textContent : '',
       delivery.checked ? 'Нужна доставка. Уточните стоимость и срок.' : 'Самовывоз',
       delivery.checked && address.value.trim() ? 'Город или район — ' + address.value.trim() : '',
-      delivery.checked && date.value ? 'Желаемая дата — ' + date.value.split('-').reverse().join('.') : '',
+      delivery.checked && date.value && date.validity.valid ? 'Желаемая дата — ' + date.value.split('-').reverse().join('.') : '',
       notes.value.trim()].filter(Boolean).join('\r\n');
   }
 
@@ -269,6 +288,14 @@
     manual.value = '';
     feedback.textContent = '';
     const compose = select('#compose');
+    const invalidDate = delivery.checked && !date.validity.valid;
+    select('#copy').disabled = invalidDate;
+    if (invalidDate) {
+      compose.hidden = select('#show-text').hidden = true;
+      compose.removeAttribute('href');
+      select('#mail-hint').textContent = 'Чтобы отправить запрос, исправьте или уберите дату доставки.';
+      return;
+    }
     const href = 'mailto:pakety@intercon.ru?subject=' + encodeURIComponent('Расчёт стоимости упаковки') +
       '&body=' + encodeURIComponent(body());
     compose.hidden = href.length > 2000;
@@ -340,6 +367,7 @@
     stage(true);
   });
   select('#write').onclick = () => {
+    if (!readyToSend()) return;
     const action = select('#compose').hidden ? select('#show-text') : select('#compose');
     action.focus({preventScroll:true});
     action.scrollIntoView({block:'center'});
@@ -356,6 +384,15 @@
     if (delivery.checked) track('delivery',items.size);
   }));
   [address, date].forEach(field => field.addEventListener('input',updateDraft));
+  select('#clear-date').onclick = () => {
+    date.value = '';
+    updateDraft();
+    date.focus();
+  };
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && quote.open && !select('#review').hidden && delivery.checked &&
+        date.min !== shopDay.format(new Date())) updateDraft();
+  });
   function showText(message) {
     feedback.textContent = message;
     manual.value = body();
@@ -364,13 +401,16 @@
     manual.scrollIntoView({block:'nearest'});
   }
   select('#show-text').addEventListener('click', () => {
+    if (!readyToSend()) return;
     showText('Скопируйте текст и отправьте на pakety@intercon.ru.');
   });
-  select('#compose').addEventListener('click', () => {
+  select('#compose').addEventListener('click', event => {
+    if (!readyToSend()) return event.preventDefault();
     track('mail',items.size);
     feedback.textContent = 'Если почта не открылась, скопируйте запрос.';
   });
   select('#copy').addEventListener('click', async () => {
+    if (!readyToSend()) return;
     try {
       await navigator.clipboard.writeText(body());
       track('copy',items.size);
@@ -381,19 +421,41 @@
   });
   // Only product rows belong to a reusable list. Never save contacts or prices here.
   const listKey = storageKey + '.lists';
-  const lists = new Map();
-  try {
-    for (const [title, rows] of JSON.parse(localStorage.getItem(listKey) || '[]')) {
-      if (typeof title === 'string' && Array.isArray(rows) && rows.every(([id,row]) =>
-        typeof id === 'string' && typeof row.name === 'string' &&
-        Number.isInteger(row.qty) && row.qty > 0 && row.qty <= 999999)) lists.set(title, rows);
+  function readLists() {
+    try {
+      const entries = JSON.parse(localStorage.getItem(listKey) || '[]');
+      return new Map(entries.filter(([title, rows]) =>
+        typeof title === 'string' && Array.isArray(rows) && rows.every(([id,row]) =>
+          typeof id === 'string' && typeof row.name === 'string' &&
+          Number.isInteger(row.qty) && row.qty > 0 && row.qty <= 999999)));
+    } catch { return null; }
+  }
+  async function editList(title, rows) {
+    // Keep the existing storage format and serialize updates from different tabs.
+    function write() {
+      const latest = readLists();
+      if (!latest) {
+        feedback.textContent = 'Не удалось прочитать списки в браузере.';
+        return false;
+      }
+      if (latest.has(title)) {
+        const action = rows ? 'Обновить' : 'Удалить';
+        if (!confirm(action + ' список «' + title + '»?')) return false;
+      }
+      if (rows) latest.set(title,rows);
+      else latest.delete(title);
+      localStorage.setItem(listKey,JSON.stringify([...latest]));
+      return true;
     }
-  } catch { /* Optional local lists */ }
-  function persistLists() {
-    try { localStorage.setItem(listKey,JSON.stringify([...lists])); return true; }
-    catch { feedback.textContent = 'Не удалось сохранить список в браузере.'; return false; }
+    try {
+      return navigator.locks ? await navigator.locks.request(listKey,write) : write();
+    } catch {
+      feedback.textContent = 'Не удалось сохранить изменения в браузере.';
+      return false;
+    }
   }
   function showLists() {
+    const lists = readLists() || new Map();
     const target = select('#saved-lists');
     target.replaceChildren();
     select('#lists').hidden = !items.size && !lists.size;
@@ -414,31 +476,22 @@
       const remove = document.createElement('button');
       remove.textContent = 'Удалить';
       remove.setAttribute('aria-label','Удалить список ' + title);
-      remove.onclick = () => {
-        if (!confirm('Удалить список «' + title + '»?')) return;
-        lists.delete(title);
-        if (!persistLists()) lists.set(title,rows);
-        showLists();
+      remove.onclick = async () => {
+        if (await editList(title,null)) showLists();
       };
       row.append(load,remove);
       target.append(row);
     }
   }
-  select('#save-list').onsubmit = event => {
+  select('#save-list').onsubmit = async event => {
     event.preventDefault();
     const input = event.target.querySelector('input');
     const title = input.value.trim();
     if (!title || !items.size) return;
     if (lines.querySelector('input:invalid')) return lines.querySelector('input:invalid').focus();
-    if (lists.has(title) && !confirm('Обновить список «' + title + '»?')) return;
-    const previous = lists.get(title);
-    lists.set(title, [...items].map(([id,row]) => [id, {...row}]));
-    if (!persistLists()) {
-      if (previous) lists.set(title,previous);
-      else lists.delete(title);
-      return;
-    }
-    input.value = '';
+    const rows = [...items].map(([id,row]) => [id, {...row}]);
+    if (!(await editList(title,rows))) return;
+    if (input.value.trim() === title) input.value = '';
     showLists();
     feedback.textContent = 'Список сохранён в этом браузере.';
   };
@@ -544,6 +597,7 @@
     form.onsubmit = async event => {
       event.preventDefault();
       if (button.disabled) return;
+      if (isCart && !readyToSend()) return;
       const source = file?.files[0];
       if (!isCart && !goods.value.trim() && !source) {
         status.textContent = 'Укажите товары или приложите спецификацию.';
@@ -616,6 +670,7 @@
     }
   });
   window.addEventListener('storage', event => {
+    if (event.key === listKey && quote.open && select('#review').hidden) showLists();
     if (event.key === storageKey || event.key === null) {
       restore();
       if (quote.open) { stage(false); render(); }

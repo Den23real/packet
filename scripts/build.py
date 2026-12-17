@@ -53,6 +53,7 @@ destination = f"{coords['latitude']},{coords['longitude']}"
 arrow = icon('arrow')
 phone = '<a class="btn outline" href="tel:+74732222005">' + icon('phone') + 'Позвонить</a>'
 route = f'<a class="link" href="{store["hasMap"]}" target="_blank" rel="noopener noreferrer">Открыть в Яндекс Картах {icon("up")}</a>'
+gis_link = f'<a class="link" href="https://go.2gis.com/q3J7Y" target="_blank" rel="noopener noreferrer">Открыть в 2ГИС {icon("up")}</a>'
 to_catalog = f'<a class="btn dark" href="catalog.html">Перейти в каталог {arrow}</a>'
 
 
@@ -63,7 +64,8 @@ def price_link(label='Цены и расчёт', style='outline'):
 def page(slug, name, title, description, body, product=None):
     url = origin + (slug + '.html' if slug != 'index' else '')
     urls.append(url)
-    cover = 'shopfloor' if slug == 'catalog' else product or 'storefront'
+    cover = {'catalog': 'shopfloor', 'price': 'counter', 'business': 'business',
+             'delivery': 'delivery', 'contacts': 'contacts'}.get(slug, product or 'storefront')
     image = origin + 'img/shop/' + cover + '.webp'
     title, description = escape(title), escape(description)
     site = {'@type': 'WebSite', '@id': origin + '#website', 'name': store['name'],
@@ -196,7 +198,8 @@ dialogs = f'''
       <div id="delivery-instructions" hidden>
         <p>Доставка оплачивается отдельно. Стоимость и срок согласуем с вами.</p>
         <label>Город или район<input id="address" maxlength="100" autocomplete="off" placeholder="Без улицы и номера дома"></label>
-        <label>Желаемая дата<input type="date" id="delivery-date"></label>
+        <label>Желаемая дата (необязательно)<input type="date" id="delivery-date"></label>
+        <p id="date-error" hidden><span id="date-message" role="alert">Выберите сегодняшнюю или более позднюю дату.</span> <button type="button" id="clear-date">Убрать дату</button></p>
       </div>
       <a class="phone" href="tel:+74732222005">{icon("phone")}+7 (473) 222-20-05</a>
       <p class="terms">Можно позвонить и назвать товары. Пн–Пт 9:00–18:00, Сб 9:00–14:00.</p>
@@ -222,15 +225,11 @@ dialogs = f'''
 <dialog id="finder" aria-labelledby="find-title">
   <form method="dialog"><button class="tool" aria-label="Закрыть">{icon("close")}</button></form>
   <h2 id="find-title">Поиск по каталогу</h2>
-  <form action="catalog.html" class="searchbar">{icon("search")}<input type="search" name="q" aria-label="Название или размер" placeholder="Название или размер" maxlength="100" autofocus>
+  <form action="catalog.html" class="searchbar">{icon("search")}<input type="search" name="q" aria-label="Название или размер" placeholder="Товар или размер" maxlength="100" enterkeyhint="search" autofocus>
   <button class="btn dark">Найти</button></form>
   <div class="suggestions" aria-live="polite"></div>
   <p>Например, «zip-lock», «мешки 120 л» или «пергамент».</p>
 </dialog>'''
-
-
-def intro(heading, text):
-    return f'<div class="intro"><h1>{heading}</h1><p>{text}</p></div>'
 
 
 def heading(text, label='Весь каталог', href='catalog.html'):
@@ -330,9 +329,11 @@ def blocks(rows):
         f'<div class="box"><h2>{q}</h2><p>{a}</p></div>' for q,a in rows) + '</div>'
 
 
+shop_address = 'Ленинский проспект, 73а<br>Остановка «Гвардейская»'
+shop_hours = 'Пн–Пт с 9:00 до 18:00 без перерыва<br>Суббота с 9:00 до 14:00<br>Воскресенье — выходной'
 store_details = f'''
-  <div><h2>Магазин в Воронеже</h2><p>Ленинский проспект, 73а<br>Остановка «Гвардейская»</p>{route}</div>
-  <div><h3>Часы работы</h3><p>Пн–Пт с 9:00 до 18:00 без перерыва<br>Суббота с 9:00 до 14:00<br>Воскресенье — выходной</p></div>
+  <div><h2>Магазин в Воронеже</h2><p>{shop_address}</p><div class="map-links">{route}{gis_link}</div></div>
+  <div><h3>Часы работы</h3><p>{shop_hours}</p></div>
   <div><h3>Телефон и почта</h3><p><a class="phone" href="tel:+74732222005">+7 (473) 222-20-05</a><br><a href="mailto:pakety@intercon.ru">pakety@intercon.ru</a></p></div>
 '''
 shop = f'<section class="store split">{store_details}</section>'
@@ -346,8 +347,17 @@ audiences = [
     ('office', 'Организациям', 'Для уборки офиса, кухни и хозяйственных нужд.', 'musor household paper kitchen'),
     ('retail', 'Для дома', 'Для хранения продуктов, пикника и праздника.', 'fasovka cups musor gift paper containers tape household kitchen film')
 ]
+
+
+def audience_card(key, name, text, keys):
+    picture = ''
+    if key in ('shop', 'cafe', 'office'):
+        picture = f'<img src="img/shop/pick-{key}.webp" width="640" height="320" alt="" loading="lazy" decoding="async">'
+    return f'<div id="{key}"><h3>{name}</h3><p>{text}</p>{picture}{links(keys)}</div>'
+
+
 picks = '<section id="for-business"><h2>Подборки по задачам</h2><div class="picks">' + ''.join(
-    f'<div id="{key}"><h3>{name}</h3><p>{text}</p>{links(keys)}</div>' for key,name,text,keys in audiences) + '</div></section>'
+    audience_card(*row) for row in audiences) + '</div></section>'
 
 common = faq([
     ('Можно купить в розницу?', 'Да, магазин работает с частными покупателями и организациями. Позвоните, чтобы уточнить, продаётся ли выбранный товар поштучно или упаковкой.'),
@@ -359,14 +369,22 @@ common = faq([
 reviews = f'''<section class="reviews">
   <h2>Отзывы покупателей</h2>
   <p>Посмотрите оценки и поделитесь впечатлениями о магазине в Воронеже.</p>
-  <a class="link" href="{store['hasMap']}reviews/" target="_blank" rel="noopener noreferrer">Все отзывы и оценки на Яндекс Картах {icon('up')}</a>
+  <div class="map-links">
+    <a class="link" href="{store['hasMap']}reviews/" target="_blank" rel="noopener noreferrer">Отзывы на Яндекс Картах {icon('up')}</a>
+    {gis_link}
+  </div>
 </section>'''
+gallery_link = f'<a class="link" href="{store["hasMap"]}gallery/" target="_blank" rel="noopener noreferrer">Фотографии на Яндекс Картах {icon("up")}</a>'
+shopfloor_image = '<img src="img/shop/shopfloor-small.webp" width="768" height="350" loading="lazy" alt="Рисунок торгового зала">'
 gallery = f'''<section class="shop-photos"><h2>Вход и торговый зал</h2>
   <div><figure><img src="img/shop/storefront-small.webp" width="768" height="512" loading="lazy" alt="Рисунок входа в магазин"><figcaption>Вход с Ленинского проспекта</figcaption></figure>
-  <figure><img src="img/shop/shopfloor-small.webp" width="768" height="350" loading="lazy" alt="Рисунок торгового зала"><figcaption>Пакеты в торговом зале</figcaption></figure></div>
-  <a class="link" href="{store['hasMap']}gallery/" target="_blank" rel="noopener noreferrer">Фотографии на Яндекс Картах {icon('up')}</a>
+  <figure>{shopfloor_image}<figcaption>Пакеты в торговом зале</figcaption></figure></div>
+  {gallery_link}
 </section>'''
 
+storefront_scene = '''<div class="scene">
+    <img src="img/shop/storefront.webp" srcset="img/shop/storefront-small.webp 768w, img/shop/storefront.webp 1536w" sizes="(max-width: 760px) 95vw, 55vw" width="1536" height="1024" fetchpriority="high" alt="Вход под вывеской UПАКOVKA на Ленинском проспекте, 73а">
+  </div>'''
 hero = f'''<section class="hero">
   <div class="hero-copy">
     <a class="location" href="contacts.html#map">{icon("pin")}Магазин в Воронеже с 2001 года {icon("up")}</a>
@@ -376,9 +394,7 @@ hero = f'''<section class="hero">
     <a class="link delivery-link" href="delivery.html#delivery">{icon("truck")}Доставка {arrow}</a>
     <a class="link pickup-link" href="contacts.html#map">{icon("pin")}Самовывоз</a>
   </div>
-  <div class="scene">
-    <img src="img/shop/storefront.webp" srcset="img/shop/storefront-small.webp 768w, img/shop/storefront.webp 1536w" sizes="(max-width: 760px) 95vw, 55vw" width="1536" height="1024" fetchpriority="high" alt="Вход под вывеской UПАКOVKA на Ленинском проспекте, 73а">
-  </div>
+  {storefront_scene}
 </section>'''
 kits = '''<section class="kits"><h2>Подобрать товары для задачи</h2>
   <p>Выберите задачу и отметьте нужные товары. Размеры, наличие и цены согласуем с вами.</p>
@@ -392,9 +408,18 @@ order_guide = f'''<section class="guide">
 </section>'''
 price_guide = f'''<details class="quick-guide"><summary>Как запросить расчёт {icon("plus")}</summary>
 <p>Добавьте товары в корзину, укажите количество и нажмите «Запросить расчёт». Если нужна <a href="delivery.html#delivery">доставка</a>, отметьте её в запросе. Затем позвоните в магазин или отправьте список из своей почты.</p></details>'''
+price_hero = f'''<div class="price-hero">
+  <h1>Цены <span>и расчёт</span></h1>
+  <div class="scene">
+    <img src="img/shop/counter.webp" srcset="img/shop/counter-small.webp 768w, img/shop/counter.webp 1536w"
+         sizes="(max-width: 760px) 57vw, (max-width: 1511px) 50vw, 762px" width="1536" height="700"
+         fetchpriority="high" alt="Бумажные стаканы, контейнеры, крафтовый пакет и калькулятор на прилавке">
+  </div>
+  {price_guide}
+</div>'''
 page('price','Цены и расчёт','Цены на упаковку в Воронеже — прайс и расчёт',
      'Выберите упаковку по размеру и фасовке. Запросите расчёт стоимости и уточните наличие.',
-     '<h1>Цены и расчёт</h1>' + price_guide + price_rows() +
+     price_hero + price_rows() +
      '<section><h2>Не нашли нужный товар?</h2><p>Другие варианты есть в <a href="catalog.html">каталоге</a>. Уточните цену по телефону <a href="tel:+74732222005">+7 (473) 222-20-05</a>.</p></section>')
 
 page('index', 'Главная', 'Упаковка, пакеты и одноразовая посуда в Воронеже оптом и в розницу',
@@ -462,6 +487,15 @@ steps = blocks([
     ('03. Проверьте товар и цену', 'В магазине до покупки осмотрите товар, уточните итоговую цену и ознакомьтесь с информацией об изготовителе и подтверждении соответствия. Возможна наличная и безналичная оплата.'),
     ('04. Получите заказ', 'Заберите покупку в магазине на Ленинском проспекте, 73а или закажите доставку. Перед поездкой в магазин уточните, готов ли заказ.')
 ])
+delivery_hero = '''<section class="hero delivery-hero">
+  <div class="hero-copy">
+    <h1>Как купить <span>упаковку</span></h1>
+    <p>Сайт служит для подбора товаров и запроса расчёта. Дистанционной продажи нет. Покупки в розницу оформляем после осмотра товара в магазине на Ленинском проспекте, 73а.</p>
+  </div>
+  <div class="scene">
+    <img src="img/shop/delivery.webp" srcset="img/shop/delivery-small.webp 768w, img/shop/delivery.webp 1536w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1511px) 50vw, 762px" width="1536" height="1024" fetchpriority="high" alt="Стойка с цветными рулонами и пачками фасовочных пакетов в торговом зале">
+  </div>
+</section>'''
 delivery_info = f'''<section id="delivery" class="box delivery-info">
   <h2>{icon("truck")}Доставка заказа</h2>
   <p>При запросе расчёта отметьте «Нужна доставка». Укажите город или район и желаемую дату в полях доставки или сообщите их по телефону <a href="tel:+74732222005">+7 (473) 222-20-05</a>.</p>
@@ -469,13 +503,20 @@ delivery_info = f'''<section id="delivery" class="box delivery-info">
 </section>'''
 page('delivery','Как купить','Как купить упаковку в Воронеже — заказ, оплата и доставка',
      'Как заказать доставку упаковки, согласовать стоимость и срок или забрать покупку в магазине на Ленинском проспекте, 73а.',
-     intro('Как купить упаковку','Сайт служит для подбора товаров и запроса расчёта. Дистанционной продажи нет. Покупки в розницу оформляем после осмотра товара в магазине на Ленинском проспекте, 73а.') + delivery_info
-     + steps + cta + returns + common + shop)
+     delivery_hero + delivery_info + steps + cta + returns + common + shop)
 
 page('business','Для бизнеса','Упаковка для бизнеса в Воронеже — оптовые закупки',
      'Подбор упаковки для магазинов, кафе, офисов и организаций. Заказ нестандартных пакетов ПВД, запрос оптового прайса и условия расчёта.',
-     intro('Упаковка для бизнеса','Соберите список для закупки или пришлите свою спецификацию на <a class="link" href="mailto:pakety@intercon.ru">pakety@intercon.ru</a>. Для расчёта <a href="delivery.html#delivery">доставки</a> укажите объём партии, город или район и желаемую дату получения.')
-     + f'''<div class="actions"><a class="btn dark" href="#proposal">Запросить предложение {arrow}</a>{price_link("Узнать цены")}{phone}</div>
+     f'''<section class="hero business-hero">
+       <div class="hero-copy">
+         <h1>Упаковка <span>для бизнеса</span></h1>
+         <p>Соберите список для закупки или пришлите свою спецификацию на <a class="link" href="mailto:pakety@intercon.ru">pakety@intercon.ru</a>. Для расчёта <a href="delivery.html#delivery">доставки</a> укажите объём партии, город или район и желаемую дату получения.</p>
+         <div class="actions"><a class="btn dark" href="#proposal">Запросить предложение {arrow}</a>{price_link("Узнать цены")}{phone}</div>
+       </div>
+       <div class="scene">
+         <img src="img/shop/business.webp" srcset="img/shop/business-small.webp 768w, img/shop/business.webp 1536w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1511px) 50vw, 762px" width="1536" height="1024" fetchpriority="high" alt="Коробка со стаканами и контейнерами на фоне витрины с одноразовой посудой">
+       </div>
+     </section>
      <section class="box proposal" id="proposal"><h2>Расчёт партии и счёт для организации</h2>
      <p>Укажите товары, количество и город. Можно вставить строки из Excel или приложить спецификацию к письму. Не включайте в список и файлы персональные данные третьих лиц.</p>
      <p>{privacy_link}</p>
@@ -494,19 +535,46 @@ page('business','Для бизнеса','Упаковка для бизнеса 
                ('Расчёт и документы','Наличный и безналичный расчёт согласно договору. Уточните условия скидки на ваш объём, необходимые реквизиты для счёта и способ получения товара.')]) + shop)
 
 seller_name = escape(store['legalName'])
+about_hero = f'''<section class="hero">
+  <div class="hero-copy">
+    <h1>О магазине <span>«Упаковка»</span></h1>
+    <p>С 2001 года {seller_name} работает с покупателями Воронежа и Центрально-Чернозёмного региона. В магазине на левом берегу можно купить упаковку в розницу и подобрать партию для организации.</p>
+  </div>
+  {storefront_scene}
+</section>'''
+shopfloor = f'''<section class="entrance">
+  {shopfloor_image}
+  <div><h2>Торговый зал</h2><p>{gallery_link}</p></div>
+</section>'''
 page('about','О нас','О магазине «Упаковка» в Воронеже — ' + store['legalName'],
      'Магазин упаковочных материалов на левом берегу Воронежа. С 2001 года работаем с организациями и частными покупателями Центрального Черноземья.',
-     intro('О магазине «Упаковка»',f'С 2001 года {seller_name} работает с покупателями Воронежа и Центрально-Чернозёмного региона. В магазине на левом берегу можно купить упаковку в розницу и подобрать партию для организации.')
+     about_hero
      + blocks([('Для торговли и общепита','Пакеты для фасовки и выдачи покупок, пищевая плёнка, контейнеры с крышками и посуда для кафе. Принимаем заказы на нестандартные пакеты ПВД от 300 кг одного типоразмера.'),
                ('Для дома и офиса','В магазине есть мусорные мешки «Крепыш». Также в ассортименте бумажная продукция, хозяйственные сумки, посуда для кухни и подарочная упаковка.')])
-     + '<section>' + heading('В ассортименте') + tiles(['bags','containers','musor','gift']) + '</section>' + gallery + shop + reviews)
+     + '<section>' + heading('В ассортименте') + tiles(['bags','containers','musor','gift']) + '</section>' + shopfloor + shop + reviews)
+directions = f'<a class="btn dark" href="https://yandex.ru/maps/?rtext=~{destination}" target="_blank" rel="noopener noreferrer">{icon("pin")}Построить маршрут</a>'
+contacts_hero = f'''<section class="hero contacts-hero">
+  <div class="hero-copy">
+    <h1>Контакты</h1>
+    <div class="contact-details">
+      <a href="{store['hasMap']}" target="_blank" rel="noopener noreferrer">{icon('pin')}<span>Воронеж, {shop_address}</span></a>
+      <div>{icon('clock')}<span>{shop_hours}</span></div>
+      <a href="tel:+74732222005">{icon('phone')}+7 (473) 222-20-05</a>
+      <a href="mailto:{store['email']}">{icon('mail')}{store['email']}</a>
+    </div>
+    <div class="actions">{directions}<a class="link" href="#map">Как добраться</a></div>
+  </div>
+  <div class="scene">
+    <img src="img/shop/contacts.webp" srcset="img/shop/contacts-small.webp 768w, img/shop/contacts.webp 1536w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1511px) 50vw, 762px" width="1536" height="1024" fetchpriority="high" alt="Зимний вид на вход в магазин «Упаковка» под красной вывеской слева от арки">
+  </div>
+</section>'''
 page('contacts','Контакты','Контакты магазина «Упаковка» — Воронеж, Ленинский проспект, 73а',
      'Телефон +7 (473) 222-20-05, почта, режим работы и схема проезда к магазину «Упаковка» в Воронеже. Остановка «Гвардейская».',
-     '<h1>Контакты</h1>' + shop + seller_details(store, registration) + f'''
+     contacts_hero + seller_details(store, registration) + f'''
 <div class="actions">{phone}{price_link(style='dark')}</div>
 <section id="map"><h2>Как добраться</h2>
 <p>Воронеж, Ленинский проспект, 73а · Остановка «Гвардейская». Ищите красную вывеску «Упаковка» слева от арки. Вход по лестнице вниз.</p>
-<div class="actions"><a class="btn dark" href="https://yandex.ru/maps/?rtext=~{destination}" target="_blank" rel="noopener noreferrer">{icon("pin")}Построить маршрут</a>{route}</div></section>{gallery}{reviews}''')
+<div class="actions">{directions}<div class="map-links">{route}{gis_link}</div></div></section>{gallery}{reviews}''')
 
 page('privacy', 'Персональные данные', 'Политика обработки персональных данных — магазин «Упаковка»',
      'Как магазин «Упаковка» обрабатывает запросы покупателей, какие данные сохраняет браузер и как обратиться к оператору.',

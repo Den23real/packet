@@ -43,8 +43,65 @@ async function checkPages(page) {
   await page.setViewportSize({width: 390, height: 844});
 }
 
+async function checkPriceNames(page) {
+  const rows = page.locator('.sku');
+  const size = await rows.count();
+  assert(size > 0);
+  // WebKit throttles history.replaceState after 100 changes in a single document.
+  for (let start = 0; start < size; start += 75) {
+    if (start) await page.goto(origin + '/price.html');
+    const missing = await rows.evaluateAll((nodes, offset) => {
+      const input = document.querySelector('.price-tools input');
+      const more = document.querySelector('.more');
+      return nodes.slice(offset, offset + 75).filter(row => {
+        input.value = row.querySelector('h3').textContent.slice(0, input.maxLength);
+        input.dispatchEvent(new Event('input', {bubbles:true}));
+        for (let n = 0; row.hidden && !more.hidden && n < nodes.length; n += 24) more.click();
+        return row.hidden;
+      }).map(row => row.querySelector('h3').textContent);
+    },start);
+    assert.deepEqual(missing, []);
+  }
+  await page.goto(origin + '/price.html');
+  console.log(engine, 'PASS', size, 'product names');
+}
+
+async function checkSavedLists(page) {
+  const other = await page.context().newPage();
+  other.setDefaultTimeout(5000);
+  try {
+    await other.goto(origin + '/index.html');
+    await other.click('.cart-button');
+    await other.click('#lists summary');
+    await page.click('#lists summary');
+    const save = async (tab, title) => {
+      await tab.fill('#save-list input',title);
+      await tab.click('#save-list button');
+    };
+    await save(page,'Кофейня');
+    await other.getByText('Добавить «Кофейня»', {exact:false}).waitFor();
+    await save(other,'Офис');
+    await page.getByText('Добавить «Офис»', {exact:false}).waitFor();
+    await other.reload();
+    await other.click('.cart-button');
+    await other.click('#lists summary');
+    assert.equal(await other.locator('#saved-lists>div').count(),2);
+    const prompt = other.waitForEvent('dialog');
+    const overwrite = save(other,'Кофейня');
+    const question = await prompt;
+    assert.match(question.message(), /Обновить список/);
+    await question.dismiss();
+    await overwrite;
+    other.once('dialog', dialog => dialog.accept());
+    await other.getByRole('button',{name:'Удалить список Офис'}).click();
+    await page.getByText('Добавить «Офис»', {exact:false}).waitFor({state:'detached'});
+    assert.match(await page.innerText('#saved-lists'), /Кофейня/);
+  } finally { await other.close(); }
+}
+
 async function run(browser) {
-  const page = await browser.newPage({viewport: {width: 390, height: 844}});
+  const context = await browser.newContext({viewport: {width: 390, height: 844}});
+  const page = await context.newPage();
   page.setDefaultTimeout(5000);
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
@@ -63,6 +120,7 @@ async function run(browser) {
   });
   const go = file => page.goto(origin + '/' + file);
   const query = page.locator('.price-tools input');
+  const mailBody = async () => new URL(await page.getAttribute('#compose', 'href')).searchParams.get('body');
   const results = page.locator('.sku:visible');
   const quantity = page.locator('.quant input').first();
   const click = selector => page.locator(selector).click();
@@ -79,10 +137,22 @@ async function run(browser) {
   await click('footer a[href="delivery.html#returns"]');
   assert.match(await page.innerText('#returns'), /14 дней/);
   await go('index.html');
+  await click('.mobile-dock [data-search]');
+  const finder = page.locator('#finder input');
+  await finder.fill('стаканы 200 мл');
+  for (const width of [320,360,375,381,390,430,760,761]) {
+    await page.setViewportSize({width,height:740});
+    assert(await finder.evaluate(el => el.clientWidth >= 150 && el.scrollWidth <= el.clientWidth),
+      'Search text clipped at ' + width);
+  }
+  await page.setViewportSize({width:390,height:844});
+  await snapshot('finder');
+  await click('#finder .tool');
   await click('.delivery-link');
   await page.waitForURL(/delivery.html#delivery$/);
   assert.match(await page.innerText('#delivery'), /Нужна доставка/);
   await go('price.html');
+  if (process.argv.includes('--full')) await checkPriceNames(page);
   assert((await page.innerText('#prices')).includes(notice));
   await page.evaluate(() => document.fonts.ready);
   const button = await results.first().locator('.add').boundingBox();
@@ -101,6 +171,16 @@ async function run(browser) {
   await click('.no-matches .link');
   await page.waitForURL(/catalog.html.*#search/);
   assert.match(await page.getAttribute('#musor .link', 'href'), /#tableware$/);
+  await click('#musor .link');
+  await page.waitForURL(/meshki-musornye.html.*#tableware/);
+  assert.equal(await page.locator('.variant input').first().inputValue(),'20 л');
+  await page.locator('.rows .add').first().click();
+  await click('.cart-button');
+  await click('#checkout');
+  assert.match(await mailBody(),/Бытовые пакеты · 20 л/);
+  await click('#back');
+  await click('.remove');
+  await go('catalog.html');
   await page.fill('#search input', 'zip-lock 4х6');
   await click('#fasovka .link');
   await page.waitForURL(/pakety-fasovka.html.*#prices/);
@@ -149,14 +229,30 @@ async function run(browser) {
   await click('#checkout');
   assert.match(await page.innerText('#review'), /КРЕПЫШ.*2 рулона.*уточнить цену/);
   assert((await page.innerText('#review')).includes(notice));
-  const mailBody = async () => new URL(await page.getAttribute('#compose', 'href')).searchParams.get('body');
   assert(!await page.isChecked('#delivery-request'));
   assert.doesNotMatch(await mailBody(), /Нужна доставка/);
   await click('#delivery-request');
   assert(await page.isVisible('#delivery-instructions'));
   assert.match(await mailBody(), /Нужна доставка/);
   await page.fill('#address', 'Воронеж, тестовый адрес');
-  await page.fill('#delivery-date','2027-01-19');
+  const today = await page.getAttribute('#delivery-date','min');
+  assert.equal(today, new Intl.DateTimeFormat('sv-SE',{timeZone:'Europe/Moscow'}).format(new Date()));
+  await page.fill('#delivery-date','2020-01-02');
+  assert(await page.isVisible('#date-error'));
+  assert(await page.isDisabled('#copy'));
+  assert.equal(await page.getAttribute('#compose','href'),null);
+  await click('#clear-date');
+  assert.doesNotMatch(await mailBody(), /Желаемая дата/);
+  // Simulate a draft restored from an earlier day.
+  await page.evaluate(() => sessionStorage.setItem('upakovka.cart.v2.delivery.details',
+    JSON.stringify(['Воронеж, тестовый адрес','2020-01-02'])));
+  await page.reload();
+  await click('.cart-button');
+  await click('#checkout');
+  assert(await page.isVisible('#date-error'));
+  assert.equal(await page.getAttribute('#compose','href'),null);
+  await page.fill('#delivery-date',today);
+  assert((await mailBody()).includes(today.split('-').reverse().join('.')));
   assert.match(await mailBody(), /тестовый адрес/);
   assert.equal(await page.textContent('#sum'), 'По запросу');
   await snapshot('delivery-request');
@@ -170,7 +266,7 @@ async function run(browser) {
   assert(await page.isChecked('#delivery-request'));
   assert.equal(await page.inputValue('#address'),'Воронеж, тестовый адрес');
   await click('#pickup');
-  assert.doesNotMatch(await mailBody(), /тестовый адрес|19.01.2027/);
+  assert.doesNotMatch(await mailBody(), /тестовый адрес|Желаемая дата/);
   assert.doesNotMatch(await mailBody(), /Нужна доставка/);
   assert.match(await page.innerText('#summary'), /Стоимость уточнит магазин/);
   const draft = new URL(await page.getAttribute('#compose', 'href')).searchParams.get('body');
@@ -226,9 +322,7 @@ async function run(browser) {
   await click('.mobile-dock [data-request]');
   assert.equal(await page.locator('.cart-line').count(),2);
   await quantity.fill('50');
-  await click('#lists summary');
-  await page.fill('#save-list input','Кофейня');
-  await click('#save-list button');
+  await checkSavedLists(page);
   await click('#checkout');
   assert.match(await mailBody(),/200 мл — 50 шт/);
   assert.match(await mailBody(),/500 мл — 1 шт/);
@@ -252,6 +346,18 @@ async function run(browser) {
   await click('.remove');
   await page.keyboard.press('Escape');
   await go('price.html');
+  await page.selectOption('.price-tools select','mayka');
+  await page.selectOption('.facets [aria-label="Толщина"]','13 мкм');
+  const expected = await results.locator('h3').allTextContents();
+  assert(expected.length);
+  await page.selectOption('.facets [aria-label="Толщина"]','');
+  for (const text of ['13 мкм','13мкм','13мк','13 мкр']) {
+    await query.fill(text);
+    assert.deepEqual(await results.locator('h3').allTextContents(),expected);
+  }
+  await click('.clear-prices');
+  await query.fill('Скотч Фешн');
+  assert.match(await results.innerText(), /Скотч Фешн/);
   for (const q of ['скотч','кофе','салфетки']) {
     await query.fill(q);
     assert.equal(await results.count(),0);
@@ -304,6 +410,12 @@ async function run(browser) {
   await click('#checkout');
   assert(!await page.locator('#send-cart input[name=name]').evaluate(input => input.required));
   await page.fill('#send-cart input[name=contact]','test@example.org');
+  await click('#delivery-request');
+  await page.fill('#delivery-date','2020-01-02');
+  await click('#send-cart button');
+  assert(await page.isVisible('#date-error'));
+  assert.equal(await page.innerText('#send-cart [role=status]'),'');
+  await click('#clear-date');
   await click('#send-cart button');
   await page.waitForFunction(()=>document.querySelector('#send-cart [role=status]').textContent.includes('не удалось'));
   assert.equal(await page.innerText('#sum'),'По запросу');

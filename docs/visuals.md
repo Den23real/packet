@@ -57,3 +57,43 @@ The composition must remain 3 x 3, every single icon isolated with white padding
 Торговый зал для страницы каталога. Встроенный imagegen. Первый образец — [фотография зала на Яндекс Картах](https://yandex.com/maps/org/pakety_i_odnorazovaya_posuda/47439059897/gallery/?ll=39.240208%2C51.653081&photos%5Bbusiness%5D=47439059897&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A2a0000018210f334f304656089455a8ac4f9&z=16). Второй — [иллюстрация фасада на главной](../img/shop/storefront-small.webp). Оба варианта для сайта экспортированы в WebP.
 
 Create a single wide horizontal panoramic illustration, about 2.2:1, for a shop catalog page. Transform the FIRST reference photo into the exact same polished hand-drawn sunny storybook illustration style as the SECOND reference. It is the interior of that very same shop in Voronezh. Use the first picture for the interior composition, store layout and merchandise, the second picture ONLY for drawing style, fine dark plum ink outlines, warm light, rich watercolor and cel shading, sunny cream and apricot light with cherry raspberry accents and jewel tones. Depict only the indoor retail space, viewed at eye level from the angle in the first photo. Make the room instantly recognizable. Keep the corner and doorway slightly right of center, slim reflective glass display case along left edge, long back wall and closer right wall densely arranged with distinct hanging gift bags in tidy rows, paper rope handles and diecut handles, tiny plain cream price tags, checkered woven shopping bags along the bottom of back wall, cream and sage checkerboard tile floor in perspective in lower fifth, white grid ceiling with luminous panels at very top. Preserve the real charming small scale. Simplify clutter into beautifully drawn individual patterned bags with large flowers, berries, leaves, vivid red roses, navy blue and gold geometric prints, sky blues, raspberry pinks. Warm sunlight from the left with soft dappled highlights and glints, inviting joyful sunny atmosphere like the second image. Keep the floor, bags and their corner visible even in a wide crop. Compose edge-to-edge; important subjects in central 75 percent of height, leftmost edge soft and bright. No exterior, storefront, sign, trees, people, words, letters, readable numbers, logos or watermark. No frame or website UI.
+
+## Иллюстрация для страницы «Цены и расчёт»
+
+[Прилавок](../img/shop/counter.webp) и [мобильная версия](../img/shop/counter-small.webp) созданы с помощью ImageGen. За основу взяты [фото зала](../img/shop/hall-photo.webp) и [стиль иллюстрации каталога](../img/shop/shopfloor-small.webp). Расположение товаров и калькулятора на прилавке придумано для этой страницы. Экспорт в WebP в двух размерах, 1536 × 700 и 768 × 350.
+
+[Страница на компьютере](price.webp) · [На телефоне](qa-price-mobile.webp)
+
+## Иллюстрация для страницы «Упаковка для бизнеса»
+
+В основе рисунка лежит [фотография витрины с одноразовой посудой из галереи магазина](https://avatars.mds.yandex.net/get-altay/4699294/2a00000182115ab4e0596df52bfb0396c69c/orig). Выбранный изначально снимок с идентификатором `2a00000182115812a7d240fed62836959edf` получить не удалось. При генерации в ImageGen использованы иллюстрации [торгового зала](../img/shop/shopfloor-small.webp) и [прилавка](../img/shop/counter-small.webp). Коробка со стаканами и контейнерами на переднем плане добавлена для примера оптового заказа.
+
+WebP [1536 × 1024](../img/shop/business.webp) и [768 × 512](../img/shop/business-small.webp).
+
+[Страница на компьютере](business-desktop.webp) · [На телефоне](business-mobile.webp)
+
+## Иллюстрация для страницы «Как купить упаковку»
+
+В ImageGen использованы [выбранный снимок стойки с фасовочными пакетами на Яндекс Картах](https://yandex.com/maps/org/pakety_i_odnorazovaya_posuda/47439059897/gallery/?ll=39.240208%2C51.653081&photos%5Bbusiness%5D=47439059897&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A2a00000182115c69bba33109088d56947f3e&z=17) и две иллюстрации для образца стиля — [торговый зал](../img/shop/shopfloor-small.webp) и [витрина с посудой](../img/shop/business-small.webp). Для горизонтальной композиции расширен вид на зал. Ценники с фотографии убраны.
+
+WebP [1536 × 1024](../img/shop/delivery.webp) и [768 × 512](../img/shop/delivery-small.webp).
+
+[Страница на компьютере](delivery-desktop.webp) · [На телефоне](delivery-mobile.webp)
+
+## Иллюстрация для страницы «Контакты»
+
+В ImageGen использованы [зимний снимок входа на Яндекс Картах](https://yandex.com/maps/org/pakety_i_odnorazovaya_posuda/47439059897/gallery/?ll=39.240208%2C51.653081&photos%5Bbusiness%5D=47439059897&photos%5Bid%5D=urn%3Ayandex%3Asprav%3Aphoto%3A15401366-2a0000019543ecfb223e72d862a1e39e03d9&z=17) и [летний вид с главной страницы](../img/shop/storefront-small.webp). Сохранены ракурс со стороны двора, красная вывеска и проход справа от входа. На левой стене изображён плакат с сокращённым перечнем товаров, телефоном и адресом сайта.
+
+WebP [1536 × 1024](../img/shop/contacts.webp) и [768 × 512](../img/shop/contacts-small.webp).
+
+[Страница на компьютере](contacts-desktop.webp) · [На телефоне](contacts-mobile.webp)
+
+## Иллюстрации для раздела «Подборки по задачам»
+
+В ImageGen созданы три сцены в стиле иллюстраций торгового зала и прилавка. Каждая сохранена в WebP размером 640 × 320 пикселей.
+
+- [Магазинам](../img/shop/pick-shop.webp) — корзина, пакеты и продукты на кассе.
+- [Кафе и пекарням](../img/shop/pick-cafe.webp) — стакан для кофе, выпечка и упаковка навынос.
+- [Организациям](../img/shop/pick-office.webp) — перчатки, салфетки и принадлежности для уборки офиса.
+
+[Подборки на компьютере](picks-desktop.webp) · [Три карточки на телефоне](picks-mobile.webp)

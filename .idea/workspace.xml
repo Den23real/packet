@@ -5,20 +5,36 @@
   </component>
   <component name="ChangeListManager">
     <list default="true" id="284677e6-4d88-4f11-a1a4-a5b9ef0bbab3" name="Changes" comment="first">
-      <change afterPath="$PROJECT_DIR$/docs/business.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/qa-cups.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/qa-pack.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/docs/storefront.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/img/shop/entrance-photo.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/img/shop/hall-photo.webp" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/js/search.js" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/privacy.html" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/legal.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/scripts/merchandise.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server/legal-audit-2026-12-16.md" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server/orders.py" afterDir="false" />
-      <change afterPath="$PROJECT_DIR$/server/test_orders.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/.github/workflows/deploy.yml" beforeDir="false" afterPath="$PROJECT_DIR$/.github/workflows/deploy.yml" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/about-desktop.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/about-mobile.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/business-desktop.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/business-mobile.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/contacts-desktop.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/contacts-mobile.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/delivery-desktop.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/delivery-mobile.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/map-links-mobile.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/picks-desktop.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/picks-mobile.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/qa-fixed-date.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/qa-fixed-lists.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/qa-fixed-search-360.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/qa-fixed-search-390.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/qa-fixed-volume.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/qa-mobile-2026-12-16.html" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/qa-retest-2026-12-16.md" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/docs/review-links.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/business-small.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/business.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/contacts-small.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/contacts.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/counter-small.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/counter.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/delivery-small.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/delivery.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/pick-cafe.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/pick-office.webp" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/img/shop/pick-shop.webp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/.idea/workspace.xml" beforeDir="false" afterPath="$PROJECT_DIR$/.idea/workspace.xml" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/about.html" beforeDir="false" afterPath="$PROJECT_DIR$/about.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/business.html" beforeDir="false" afterPath="$PROJECT_DIR$/business.html" afterDir="false" />
@@ -26,20 +42,12 @@
       <change beforePath="$PROJECT_DIR$/contacts.html" beforeDir="false" afterPath="$PROJECT_DIR$/contacts.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/css/style.css" beforeDir="false" afterPath="$PROJECT_DIR$/css/style.css" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/delivery.html" beforeDir="false" afterPath="$PROJECT_DIR$/delivery.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/cart.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/cart.webp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/catalog-desktop.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/catalog-desktop.webp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/catalog-mobile.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/catalog-mobile.webp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/delivery.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/delivery.webp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/desktop.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/desktop.webp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/mobile.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/mobile.webp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docs/price.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/price.webp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/prices.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/prices.md" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/qa-invalid.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/qa-invalid.webp" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/docs/qa-price-mobile.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/qa-price-mobile.webp" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/docs/qa-review.webp" beforeDir="false" afterPath="$PROJECT_DIR$/docs/qa-review.webp" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/docs/visuals.md" beforeDir="false" afterPath="$PROJECT_DIR$/docs/visuals.md" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/hoztovary.html" beforeDir="false" afterPath="$PROJECT_DIR$/hoztovary.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/index.html" beforeDir="false" afterPath="$PROJECT_DIR$/index.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/js/prices.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/prices.js" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/js/search.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/search.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/js/shop.js" beforeDir="false" afterPath="$PROJECT_DIR$/js/shop.js" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/klejkie-lenty.html" beforeDir="false" afterPath="$PROJECT_DIR$/klejkie-lenty.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/konteynery.html" beforeDir="false" afterPath="$PROJECT_DIR$/konteynery.html" afterDir="false" />
@@ -48,19 +56,14 @@
       <change beforePath="$PROJECT_DIR$/pakety-fasovka.html" beforeDir="false" afterPath="$PROJECT_DIR$/pakety-fasovka.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pakety-majka.html" beforeDir="false" afterPath="$PROJECT_DIR$/pakety-majka.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pakety-s-ruchkami.html" beforeDir="false" afterPath="$PROJECT_DIR$/pakety-s-ruchkami.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/partials/footer.html" beforeDir="false" afterPath="$PROJECT_DIR$/partials/footer.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/pishchevaya-plenka.html" beforeDir="false" afterPath="$PROJECT_DIR$/pishchevaya-plenka.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/podarki-i-suveniry.html" beforeDir="false" afterPath="$PROJECT_DIR$/podarki-i-suveniry.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/posuda.html" beforeDir="false" afterPath="$PROJECT_DIR$/posuda.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/price.html" beforeDir="false" afterPath="$PROJECT_DIR$/price.html" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/robots.txt" beforeDir="false" afterPath="$PROJECT_DIR$/robots.txt" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/privacy.html" beforeDir="false" afterPath="$PROJECT_DIR$/privacy.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/salfetki-bumaga.html" beforeDir="false" afterPath="$PROJECT_DIR$/salfetki-bumaga.html" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/build.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/build.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/check_site.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/check_site.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/icons.py" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/icons.py" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/scripts/store.json" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/store.json" afterDir="false" />
       <change beforePath="$PROJECT_DIR$/scripts/test-shop.cjs" beforeDir="false" afterPath="$PROJECT_DIR$/scripts/test-shop.cjs" afterDir="false" />
-      <change beforePath="$PROJECT_DIR$/sitemap.xml" beforeDir="false" afterPath="$PROJECT_DIR$/sitemap.xml" afterDir="false" />
     </list>
     <option name="SHOW_DIALOG" value="false" />
     <option name="HIGHLIGHT_CONFLICTS" value="true" />
@@ -91,61 +94,61 @@
   </component>
   <component name="NextEditCompletionFeaturesState">
     <decayedCancelled>
-      <entry key="MS100" value="1.1080671539134832" />
-      <entry key="MS500" value="1.6408239620800966" />
-      <entry key="S2" value="1.8947149326217279" />
-      <entry key="S5" value="1.9564755532340186" />
-      <entry key="S10" value="1.9779956816029753" />
-      <entry key="S30" value="1.9927274735441312" />
-      <entry key="S60" value="2.0307622165769916" />
-      <entry key="M2" value="2.7659085689811187" />
-      <entry key="M5" value="9.624230878554043" />
-      <entry key="M10" value="23.61102490942475" />
-      <entry key="M15" value="34.40202460769581" />
-      <entry key="M30" value="52.468619823422515" />
-      <entry key="H1" value="68.23377170926861" />
-      <entry key="H2" value="85.29851511586554" />
-      <entry key="H4" value="146.091220289871" />
-      <entry key="D1" value="721.0516206170245" />
-      <entry key="W1" value="1048.6131940542189" />
+      <entry key="MS100" value="1.0030434324133723" />
+      <entry key="MS500" value="1.4470729404041422" />
+      <entry key="S2" value="3.1931868552731695" />
+      <entry key="S5" value="5.048192818482169" />
+      <entry key="S10" value="6.239652960589374" />
+      <entry key="S30" value="7.332719343162977" />
+      <entry key="S60" value="7.654956689696556" />
+      <entry key="M2" value="7.824515275230791" />
+      <entry key="M5" value="7.929080052521799" />
+      <entry key="M10" value="7.964417749874491" />
+      <entry key="M15" value="7.976251232702114" />
+      <entry key="M30" value="7.988111960632872" />
+      <entry key="H1" value="7.994393628546194" />
+      <entry key="H2" value="8.220828910780183" />
+      <entry key="H4" value="15.981284733367279" />
+      <entry key="D1" value="468.7059513236784" />
+      <entry key="W1" value="1135.3613634818144" />
     </decayedCancelled>
     <decayedSelected>
       <entry key="MS100" value="0.0" />
       <entry key="MS500" value="0.0" />
-      <entry key="S2" value="7.657205700405383E-232" />
-      <entry key="S5" value="3.577899402238899E-93" />
-      <entry key="S10" value="5.981554482104872E-47" />
-      <entry key="S30" value="3.9108517585660867E-16" />
-      <entry key="S60" value="1.977587358011293E-8" />
-      <entry key="M2" value="1.4062671716325075E-4" />
-      <entry key="M5" value="0.028789036838066658" />
-      <entry key="M10" value="0.16967332388465392" />
-      <entry key="M15" value="0.30648487369521854" />
-      <entry key="M30" value="0.5536107600970357" />
-      <entry key="H1" value="0.7440502403044009" />
-      <entry key="H2" value="0.8625834686013869" />
-      <entry key="H4" value="0.9287537179475451" />
-      <entry key="D1" value="0.987756950221853" />
-      <entry key="W1" value="0.9982417456438096" />
+      <entry key="S2" value="0.0" />
+      <entry key="S5" value="0.0" />
+      <entry key="S10" value="0.0" />
+      <entry key="S30" value="0.0" />
+      <entry key="S60" value="0.0" />
+      <entry key="M2" value="3.1554783592566792E-229" />
+      <entry key="M5" value="3.9776455693557005E-92" />
+      <entry key="M10" value="1.9944035623102196E-46" />
+      <entry key="M15" value="3.4135690650536052E-31" />
+      <entry key="M30" value="5.842575686333537E-16" />
+      <entry key="H1" value="2.4171420492667737E-8" />
+      <entry key="H2" value="1.5547160670896672E-4" />
+      <entry key="H4" value="0.012468825394116607" />
+      <entry key="D1" value="0.4815457902751723" />
+      <entry key="W1" value="0.9008708054223464" />
     </decayedSelected>
     <decayedShown>
-      <entry key="MS100" value="1.0696012721516508" />
-      <entry key="MS500" value="1.6286083400898694" />
-      <entry key="S2" value="1.8911249908883194" />
-      <entry key="S5" value="1.95498740300308" />
-      <entry key="S10" value="1.9772425156596543" />
-      <entry key="S30" value="1.9924743470912156" />
-      <entry key="S60" value="2.030633507840097" />
-      <entry key="M2" value="2.765921695932998" />
-      <entry key="M5" value="9.648834265783185" />
-      <entry key="M10" value="23.767949963241847" />
-      <entry key="M15" value="34.692936017951375" />
-      <entry key="M30" value="53.00794982989252" />
-      <entry key="H1" value="68.96814740113925" />
-      <entry key="H2" value="86.15546414130486" />
-      <entry key="H4" value="147.01692136196317" />
-      <entry key="D1" value="722.0388132765542" />
-      <entry key="W1" value="1049.6113525150276" />
+      <entry key="MS100" value="0.9688759517784493" />
+      <entry key="MS500" value="1.4368995596235685" />
+      <entry key="S2" value="3.187250862853741" />
+      <entry key="S5" value="5.044309222698156" />
+      <entry key="S10" value="6.237213072113436" />
+      <entry key="S30" value="7.331751600631503" />
+      <entry key="S60" value="7.654449894277123" />
+      <entry key="M2" value="7.824255833299142" />
+      <entry key="M5" value="7.928974783073756" />
+      <entry key="M10" value="7.964364862780416" />
+      <entry key="M15" value="7.9762159182880605" />
+      <entry key="M30" value="7.988094275182593" />
+      <entry key="H1" value="7.994384802300047" />
+      <entry key="H2" value="8.220978845401726" />
+      <entry key="H4" value="15.993708977459184" />
+      <entry key="D1" value="469.18721740636704" />
+      <entry key="W1" value="1136.262158067055" />
     </decayedShown>
   </component>
   <component name="ProjectColorInfo">{
@@ -210,15 +213,7 @@
       <workItem from="1791629018721" duration="586000" />
       <workItem from="1791629637985" duration="618000" />
       <workItem from="1791630309063" duration="7643000" />
-      <workItem from="1797351868528" duration="11237000" />
-    </task>
-    <task id="LOCAL-00008" summary="first">
-      <option name="closed" value="true" />
-      <created>1771359848237</created>
-      <option name="number" value="00008" />
-      <option name="presentableId" value="LOCAL-00008" />
-      <option name="project" value="LOCAL" />
-      <updated>1771359848237</updated>
+      <workItem from="1797351868528" duration="22717000" />
     </task>
     <task id="LOCAL-00009" summary="first">
       <option name="closed" value="true" />
@@ -604,7 +599,15 @@
       <option name="project" value="LOCAL" />
       <updated>1797357896775</updated>
     </task>
-    <option name="localTasksCounter" value="57" />
+    <task id="LOCAL-00057" summary="first">
+      <option name="closed" value="true" />
+      <created>1797413236429</created>
+      <option name="number" value="00057" />
+      <option name="presentableId" value="LOCAL-00057" />
+      <option name="project" value="LOCAL" />
+      <updated>1797413236429</updated>
+    </task>
+    <option name="localTasksCounter" value="58" />
     <servers />
   </component>
   <component name="TypeScriptGeneratedFilesManager">

@@ -15,15 +15,15 @@
   <meta property="og:title" content="Цены на упаковку в Воронеже — прайс и расчёт">
   <meta property="og:description" content="Выберите упаковку по размеру и фасовке. Запросите расчёт стоимости и уточните наличие.">
   <meta property="og:url" content="https://upakovka-vrn.ru/price.html">
-  <meta property="og:image" content="https://upakovka-vrn.ru/img/shop/storefront.webp">
+  <meta property="og:image" content="https://upakovka-vrn.ru/img/shop/counter.webp">
   <meta property="og:image:alt" content="Упаковка в Воронеже — Цены и расчёт">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Цены на упаковку в Воронеже — прайс и расчёт">
   <meta name="twitter:description" content="Выберите упаковку по размеру и фасовке. Запросите расчёт стоимости и уточните наличие.">
-  <meta name="twitter:image" content="https://upakovka-vrn.ru/img/shop/storefront.webp">
+  <meta name="twitter:image" content="https://upakovka-vrn.ru/img/shop/counter.webp">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="img/shop/apple-touch-icon.png">
-  <link rel="stylesheet" href="css/style.css?v=fca80e8cb978">
+  <link rel="stylesheet" href="css/style.css?v=fcec65ded21a">
   <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -119,8 +119,8 @@
   </script>
   <script src="js/header-nav.js" defer></script>
   <script src="js/prices.js?v=228227b9c1d4" defer></script>
-  <script src="js/search.js?v=a4c032b7c21e" defer></script>
-  <script src="js/shop.js?v=efca5dfeec71" defer></script>
+  <script src="js/search.js?v=dda6640642f4" defer></script>
+  <script src="js/shop.js?v=dd8cf3b84858" defer></script>
 </head>
 <body data-orders="email" data-metrics="0">
 <a class="skip" href="#main">К содержанию</a>
@@ -155,8 +155,16 @@
 </header>
 <main id="main" class="container">
 <nav class="crumbs" aria-label="Хлебные крошки"><a href="index.html">Главная</a><span aria-hidden="true">/</span>Цены и расчёт</nav>
-<h1>Цены и расчёт</h1><details class="quick-guide"><summary>Как запросить расчёт <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
-<p>Добавьте товары в корзину, укажите количество и нажмите «Запросить расчёт». Если нужна <a href="delivery.html#delivery">доставка</a>, отметьте её в запросе. Затем позвоните в магазин или отправьте список из своей почты.</p></details><section class="pricelist" id="prices">
+<div class="price-hero">
+  <h1>Цены <span>и расчёт</span></h1>
+  <div class="scene">
+    <img src="img/shop/counter.webp" srcset="img/shop/counter-small.webp 768w, img/shop/counter.webp 1536w"
+         sizes="(max-width: 760px) 57vw, (max-width: 1511px) 50vw, 762px" width="1536" height="700"
+         fetchpriority="high" alt="Бумажные стаканы, контейнеры, крафтовый пакет и калькулятор на прилавке">
+  </div>
+  <details class="quick-guide"><summary>Как запросить расчёт <svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h16M12 4v16"/></svg></summary>
+<p>Добавьте товары в корзину, укажите количество и нажмите «Запросить расчёт». Если нужна <a href="delivery.html#delivery">доставка</a>, отметьте её в запросе. Затем позвоните в магазин или отправьте список из своей почты.</p></details>
+</div><section class="pricelist" id="prices">
 <h2 class="sr-only">Позиции прайса</h2>
 <p class="terms">Цены по запросу</p>
 <p>Уточним наличие, количество и цену. Запрос не резервирует товар. <a href="mailto:pakety@intercon.ru?subject=Прайс">Запросить свежий прайс</a> · Розничная покупка — после осмотра в магазине.</p>
@@ -1411,7 +1419,8 @@
       <div id="delivery-instructions" hidden>
         <p>Доставка оплачивается отдельно. Стоимость и срок согласуем с вами.</p>
         <label>Город или район<input id="address" maxlength="100" autocomplete="off" placeholder="Без улицы и номера дома"></label>
-        <label>Желаемая дата<input type="date" id="delivery-date"></label>
+        <label>Желаемая дата (необязательно)<input type="date" id="delivery-date"></label>
+        <p id="date-error" hidden><span id="date-message" role="alert">Выберите сегодняшнюю или более позднюю дату.</span> <button type="button" id="clear-date">Убрать дату</button></p>
       </div>
       <a class="phone" href="tel:+74732222005"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M7.5 2.5c1 0 1.5 1 2.5 5 .3 1-1 2-2 3 1 2.4 3.2 4.7 5.5 5.5l2-2c.7-.7 5.5 1.1 6 2 .5 1 .1 5.5-4 5.5-7 0-15-8-15-15 0-3.5 2.5-4 5-4Z"/></svg>+7 (473) 222-20-05</a>
       <p class="terms">Можно позвонить и назвать товары. Пн–Пт 9:00–18:00, Сб 9:00–14:00.</p>
@@ -1437,7 +1446,7 @@
 <dialog id="finder" aria-labelledby="find-title">
   <form method="dialog"><button class="tool" aria-label="Закрыть"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M5 5l14 14M19 5 5 19"/></svg></button></form>
   <h2 id="find-title">Поиск по каталогу</h2>
-  <form action="catalog.html" class="searchbar"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="Название или размер" placeholder="Название или размер" maxlength="100" autofocus>
+  <form action="catalog.html" class="searchbar"><svg class="icon" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></svg><input type="search" name="q" aria-label="Название или размер" placeholder="Товар или размер" maxlength="100" enterkeyhint="search" autofocus>
   <button class="btn dark">Найти</button></form>
   <div class="suggestions" aria-live="polite"></div>
   <p>Например, «zip-lock», «мешки 120 л» или «пергамент».</p>
