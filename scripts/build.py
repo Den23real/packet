@@ -376,9 +376,15 @@ reviews = f'''<section class="reviews">
 </section>'''
 gallery_link = f'<a class="link" href="{store["hasMap"]}gallery/" target="_blank" rel="noopener noreferrer">Фотографии на Яндекс Картах {icon("up")}</a>'
 shopfloor_image = '<img src="img/shop/shopfloor-small.webp" width="768" height="350" loading="lazy" alt="Рисунок торгового зала">'
+def delivery_image(attributes):
+    return f'<img src="img/shop/delivery.webp" srcset="img/shop/delivery-small.webp 768w, img/shop/delivery.webp 1536w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1511px) 50vw, 762px" width="1536" height="1024" {attributes} alt="Стойка с цветными рулонами и пачками фасовочных пакетов в торговом зале">'
+
+
 gallery = f'''<section class="shop-photos"><h2>Вход и торговый зал</h2>
   <div><figure><img src="img/shop/storefront-small.webp" width="768" height="512" loading="lazy" alt="Рисунок входа в магазин"><figcaption>Вход с Ленинского проспекта</figcaption></figure>
-  <figure>{shopfloor_image}<figcaption>Пакеты в торговом зале</figcaption></figure></div>
+  <figure>{shopfloor_image}
+    {delivery_image('loading="lazy"')}
+    <figcaption>Пакеты в торговом зале</figcaption></figure></div>
   {gallery_link}
 </section>'''
 
@@ -487,13 +493,13 @@ steps = blocks([
     ('03. Проверьте товар и цену', 'В магазине до покупки осмотрите товар, уточните итоговую цену и ознакомьтесь с информацией об изготовителе и подтверждении соответствия. Возможна наличная и безналичная оплата.'),
     ('04. Получите заказ', 'Заберите покупку в магазине на Ленинском проспекте, 73а или закажите доставку. Перед поездкой в магазин уточните, готов ли заказ.')
 ])
-delivery_hero = '''<section class="hero delivery-hero">
+delivery_hero = f'''<section class="hero delivery-hero">
   <div class="hero-copy">
     <h1>Как купить <span>упаковку</span></h1>
     <p>Сайт служит для подбора товаров и запроса расчёта. Дистанционной продажи нет. Покупки в розницу оформляем после осмотра товара в магазине на Ленинском проспекте, 73а.</p>
   </div>
   <div class="scene">
-    <img src="img/shop/delivery.webp" srcset="img/shop/delivery-small.webp 768w, img/shop/delivery.webp 1536w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1511px) 50vw, 762px" width="1536" height="1024" fetchpriority="high" alt="Стойка с цветными рулонами и пачками фасовочных пакетов в торговом зале">
+    {delivery_image('fetchpriority="high"')}
   </div>
 </section>'''
 delivery_info = f'''<section id="delivery" class="box delivery-info">

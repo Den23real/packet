@@ -679,6 +679,8 @@ body:has(#quote[open]) .floating {visibility:hidden}
 .kit-items .btn:disabled {background:var(--muted);cursor:default}
 .shop-photos>div {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:18px}
 .shop-photos img {width:100%;height:auto;border-radius:18px}
+.shop-photos figure {display:flex;flex-direction:column;justify-content:center}
+.shop-photos img+img {margin-top:12px}
 .shop-photos figcaption {color:var(--muted);padding:8px 0;font-size:15px}
 .shop-photos .link {color:var(--red);margin-top:10px}
 .reviews iframe {display:block;width:min(100%,560px);border:0;border-radius:14px}
