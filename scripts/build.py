@@ -580,6 +580,10 @@ page('contacts','Контакты','Контакты магазина «Упак
 <div class="actions">{phone}{price_link(style='dark')}</div>
 <section id="map"><h2>Как добраться</h2>
 <p>Воронеж, Ленинский проспект, 73а · Остановка «Гвардейская». Ищите красную вывеску «Упаковка» слева от арки. Вход по лестнице вниз.</p>
+<div id="map-preview" hidden>
+  <p id="map-note">При открытии карты браузер передаст Яндексу ваш IP-адрес. Яндекс может использовать файлы cookie.</p>
+  <button type="button" class="btn" aria-describedby="map-note" data-center="{coords['longitude']},{coords['latitude']}">Показать карту</button>
+</div>
 <div class="actions">{directions}<div class="map-links">{route}{gis_link}</div></div></section>{gallery}{reviews}''')
 
 page('privacy', 'Персональные данные', 'Политика обработки персональных данных — магазин «Упаковка»',

@@ -5,6 +5,23 @@
     if (link.getAttribute('href') === current) link.setAttribute('aria-current', 'page');
   });
 
+  const preview = select('#map-preview');
+  if (preview) {
+    const button = preview.querySelector('button');
+    button.addEventListener('click', () => {
+      const center = button.dataset.center;
+      const frame = document.createElement('iframe');
+      frame.title = 'Магазин упаковки на Яндекс Картах';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'no-referrer';
+      frame.src = `https://yandex.ru/map-widget/v1/?ll=${center}&z=18&pt=${center},pm2rdm`;
+      preview.replaceWith(frame);
+      frame.focus({preventScroll: true});
+      frame.scrollIntoView({block: 'center'});
+    });
+    preview.hidden = false;
+  }
+
   const quote = select('#quote');
   if (!quote.showModal || !window.priceList) return;
   const {items: prices, conditions} = window.priceList;

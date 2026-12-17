@@ -131,6 +131,16 @@ async function run(browser) {
   if (process.argv.includes('--full')) await checkPages(page);
   const notice = 'Уточним наличие, количество и цену. Запрос не резервирует товар.';
   await go('contacts.html');
+  assert.equal(await page.locator('#map iframe').count(), 0);
+  const widget = 'https://yandex.ru/map-widget/v1/**';
+  await page.route(widget, route => route.fulfill({contentType:'text/html', body:'Map'}));
+  const [request] = await Promise.all([page.waitForRequest(widget), click('#map-preview button')]);
+  const params = new URL(request.url()).searchParams;
+  assert.equal(params.get('pt'), '39.240414,51.65315,pm2rdm');
+  assert.equal(params.get('z'), '18');
+  assert(await page.isVisible('#map iframe'));
+  assert(await page.isVisible('#map .map-links'));
+  await page.unroute(widget);
   assert(await page.isVisible('#seller'));
   await click('footer a[href="privacy.html"]');
   assert.match(await page.innerText('main'), /Политика обработки персональных данных/);
