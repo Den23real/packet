@@ -213,10 +213,10 @@ dialogs = f'''
         <p role="status"></p>
       </form>
       <p id="mail-hint"></p>
-      <div class="actions"><a class="btn dark" id="compose" href="mailto:pakety@intercon.ru">{icon('mail')}Открыть почту</a>
+      <div class="actions"><a class="btn dark" id="compose" href="mailto:alekkryu@yandex.ru">{icon('mail')}Открыть почту</a>
       <button class="btn dark" id="show-text" hidden>Показать текст запроса</button>
       <button class="btn outline" id="copy">Скопировать запрос</button></div>
-      <p>Адрес магазина — <strong>pakety@intercon.ru</strong></p>
+      <p>Адрес магазина — <strong>alekkryu@yandex.ru</strong></p>
       <textarea aria-label="Текст для копирования" id="manual" hidden readonly rows="6"></textarea>
     </div>
   </div>
@@ -247,7 +247,7 @@ def add(title, uid=''):
 
 
 fallback = '''<p class="order-fallback">Уточните цену по телефону <a href="tel:+74732222005">+7 (473) 222-20-05</a>
-или напишите на <a href="mailto:pakety@intercon.ru">pakety@intercon.ru</a>. Укажите название и количество.</p>'''
+или напишите на <a href="mailto:alekkryu@yandex.ru">alekkryu@yandex.ru</a>. Укажите название и количество.</p>'''
 
 
 def price_rows(key=None):
@@ -281,7 +281,7 @@ def price_rows(key=None):
     return f"""<section class="pricelist" id="prices">
 {title}
 <p class="terms">{escape(conditions)}</p>
-<p>{price_notice} {('<a href="mailto:pakety@intercon.ru?subject=Прайс">Запросить свежий прайс</a> · ' if stale else '')}Розничная покупка — после осмотра в магазине.</p>
+<p>{price_notice} {('<a href="mailto:alekkryu@yandex.ru?subject=Прайс">Запросить свежий прайс</a> · ' if stale else '')}Розничная покупка — после осмотра в магазине.</p>
 {fallback}
 <div class="price-tools" hidden>
   <label class="searchbar">{icon("search")}<input type="search" aria-label="{search_label}" placeholder="{placeholder}" maxlength="100"></label>{groups}
@@ -335,7 +335,7 @@ shop_hours = 'Пн–Пт с 9:00 до 18:00 без перерыва<br>Субб
 store_details = f'''
   <div><h2>Магазин в Воронеже</h2><p>{shop_address}</p><div class="map-links">{route}{gis_link}</div></div>
   <div><h3>Часы работы</h3><p>{shop_hours}</p></div>
-  <div><h3>Телефон и почта</h3><p><a class="phone" href="tel:+74732222005">+7 (473) 222-20-05</a><br><a href="mailto:pakety@intercon.ru">pakety@intercon.ru</a></p></div>
+  <div><h3>Телефон и почта</h3><p><a class="phone" href="tel:+74732222005">+7 (473) 222-20-05</a><br><a href="mailto:alekkryu@yandex.ru">alekkryu@yandex.ru</a></p></div>
 '''
 shop = f'<section class="store split">{store_details}</section>'
 cta = f'''<section class="cta"><div><h2>Как узнать цену</h2>
@@ -363,7 +363,7 @@ picks = '<section id="for-business"><h2>Подборки по задачам</h2
 common = faq([
     ('Можно купить в розницу?', 'Да, магазин работает с частными покупателями и организациями. Позвоните, чтобы уточнить, продаётся ли выбранный товар поштучно или упаковкой.'),
     ('Как узнать стоимость доставки?', 'Отметьте «Нужна доставка» и укажите город или район. Стоимость и срок уточним отдельно.'),
-    ('Как узнать стоимость партии?', f'{price_notice} Добавьте товары в корзину, выберите количество и нажмите «Запросить расчёт». Также можно отправить собственный список на <a href="mailto:pakety@intercon.ru">pakety@intercon.ru</a>.'),
+    ('Как узнать стоимость партии?', f'{price_notice} Добавьте товары в корзину, выберите количество и нажмите «Запросить расчёт». Также можно отправить собственный список на <a href="mailto:alekkryu@yandex.ru">alekkryu@yandex.ru</a>.'),
     ('Можно заказать пакеты по своим размерам?', 'Для нестандартных пакетов ПВД минимальный заказ — 300 кг одного типоразмера. Сообщите ширину, высоту и толщину плёнки. Срок и возможность изготовления уточните у магазина.')
 ])
 
@@ -517,7 +517,7 @@ page('business','Для бизнеса','Упаковка для бизнеса 
      f'''<section class="hero business-hero">
        <div class="hero-copy">
          <h1>Упаковка <span>для бизнеса</span></h1>
-         <p>Соберите список для закупки или пришлите свою спецификацию на <a class="link" href="mailto:pakety@intercon.ru">pakety@intercon.ru</a>. Для расчёта <a href="delivery.html#delivery">доставки</a> укажите объём партии, город или район и желаемую дату получения.</p>
+         <p>Соберите список для закупки или пришлите свою спецификацию на <a class="link" href="mailto:alekkryu@yandex.ru">alekkryu@yandex.ru</a>. Для расчёта <a href="delivery.html#delivery">доставки</a> укажите объём партии, город или район и желаемую дату получения.</p>
          <div class="actions"><a class="btn dark" href="#proposal">Запросить предложение {arrow}</a>{price_link("Узнать цены")}{phone}</div>
        </div>
        <div class="scene">
@@ -533,8 +533,8 @@ page('business','Для бизнеса','Упаковка для бизнеса 
        <label>Телефон или почта<input name="contact" maxlength="150"></label>
        <label hidden>Спецификация XLSX до 1 МБ<input type="file" name="file" accept=".xlsx"></label>
        <div class="actions"><button type="submit" class="btn dark" hidden>Отправить запрос</button>
-       <a class="btn outline" href="mailto:pakety@intercon.ru?subject=Прайс">Запросить прайс</a>
-       <a class="btn outline" id="business-mail" href="mailto:pakety@intercon.ru?subject=Предложение">Подготовить письмо</a>
+       <a class="btn outline" href="mailto:alekkryu@yandex.ru?subject=Прайс">Запросить прайс</a>
+       <a class="btn outline" id="business-mail" href="mailto:alekkryu@yandex.ru?subject=Предложение">Подготовить письмо</a>
        <button class="link" id="business-copy" type="button" hidden>Скопировать запрос</button></div>
        <p role="status"></p><textarea hidden readonly aria-label="Текст запроса"></textarea>
      </form></section>''' + kits + picks

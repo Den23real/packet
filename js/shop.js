@@ -296,7 +296,7 @@
       select('#mail-hint').textContent = 'Чтобы отправить запрос, исправьте или уберите дату доставки.';
       return;
     }
-    const href = 'mailto:pakety@intercon.ru?subject=' + encodeURIComponent('Расчёт стоимости упаковки') +
+    const href = 'mailto:alekkryu@yandex.ru?subject=' + encodeURIComponent('Расчёт стоимости упаковки') +
       '&body=' + encodeURIComponent(body());
     compose.hidden = href.length > 2000;
     if (compose.hidden) compose.removeAttribute('href');
@@ -402,7 +402,7 @@
   }
   select('#show-text').addEventListener('click', () => {
     if (!readyToSend()) return;
-    showText('Скопируйте текст и отправьте на pakety@intercon.ru.');
+    showText('Скопируйте текст и отправьте на alekkryu@yandex.ru.');
   });
   select('#compose').addEventListener('click', event => {
     if (!readyToSend()) return event.preventDefault();
@@ -414,9 +414,9 @@
     try {
       await navigator.clipboard.writeText(body());
       track('copy',items.size);
-      feedback.textContent = 'Запрос скопирован. Вставьте его в письмо на pakety@intercon.ru.';
+      feedback.textContent = 'Запрос скопирован. Вставьте его в письмо на alekkryu@yandex.ru.';
     } catch {
-      showText('Скопируйте выделенный текст и вставьте в письмо на pakety@intercon.ru.');
+      showText('Скопируйте выделенный текст и вставьте в письмо на alekkryu@yandex.ru.');
     }
   });
   // Only product rows belong to a reusable list. Never save contacts or prices here.
@@ -557,21 +557,21 @@
     const message = () => ['Здравствуйте! Прошу подготовить коммерческое предложение.',
       ...['goods','name','contact'].map(key => business.elements[key].value.trim())].filter(Boolean).join('\r\n');
     function refresh() {
-      const href = 'mailto:pakety@intercon.ru?subject=' + encodeURIComponent('Запрос предложения') +
+      const href = 'mailto:alekkryu@yandex.ru?subject=' + encodeURIComponent('Запрос предложения') +
         '&body=' + encodeURIComponent(message());
       mail.hidden = href.length > 2000;
       if (mail.hidden) mail.removeAttribute('href');
       else mail.href = href;
       text.hidden = true;
       business.querySelector('[role=status]').textContent = mail.hidden ?
-        'Скопируйте запрос и отправьте на pakety@intercon.ru.' : 'В почтовом приложении прикрепите файл к письму и нажмите «Отправить».';
+        'Скопируйте запрос и отправьте на alekkryu@yandex.ru.' : 'В почтовом приложении прикрепите файл к письму и нажмите «Отправить».';
     }
     business.addEventListener('input',refresh);
     copy.hidden = false;
     copy.onclick = async () => {
       try {
         await navigator.clipboard.writeText(message());
-        business.querySelector('[role=status]').textContent = 'Скопировано. Вставьте в письмо на pakety@intercon.ru.';
+        business.querySelector('[role=status]').textContent = 'Скопировано. Вставьте в письмо на alekkryu@yandex.ru.';
       } catch {
         text.value = message();
         text.hidden = false;
