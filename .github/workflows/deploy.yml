@@ -1,4 +1,4 @@
-name: Deploy to Timeweb
+name: Deploy to Majordomo
 
 on:
   push:
@@ -6,7 +6,10 @@ on:
 
 concurrency:
   group: deploy-main
-  cancel-in-progress: true
+  cancel-in-progress: false
+
+permissions:
+  contents: read
 
 jobs:
   deploy:
@@ -14,6 +17,8 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-python@v5
         with:
@@ -33,40 +38,9 @@ jobs:
           node --check js/shop.js
           node --check js/search.js
 
-      - name: Setup SSH
+      - name: Publish storefront over explicit FTPS
+        timeout-minutes: 20
         env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-        run: |
-          mkdir -p ~/.ssh
-          chmod 700 ~/.ssh
-          if [ -z "${SSH_PORT}" ]; then
-            SSH_PORT=22
-          fi
-          ssh-keyscan -p "${SSH_PORT}" "${SSH_HOST}" >> ~/.ssh/known_hosts
-
-      - name: Deploy via rsync
-        env:
-          SSH_HOST: ${{ secrets.SSH_HOST }}
-          SSH_USER: ${{ secrets.SSH_USER }}
-          SSH_PORT: ${{ secrets.SSH_PORT }}
-          SSH_KEY: ${{ secrets.SSH_KEY }}
-          TARGET_DIR: ${{ secrets.TARGET_DIR }}
-        run: |
-          if [ -z "${SSH_PORT}" ]; then
-            SSH_PORT=22
-          fi
-          echo "${SSH_KEY}" > ~/.ssh/id_rsa
-          chmod 600 ~/.ssh/id_rsa
-          rsync -az --delete \
-            -e "ssh -p ${SSH_PORT}" \
-            --exclude ".git" \
-            --exclude ".github" \
-            --exclude ".venv" \
-            --exclude "__pycache__" \
-            --exclude "price/" \
-            --exclude "server/" \
-            --exclude ".idea" \
-            --exclude "__MACOSX" \
-            --exclude ".DS_Store" \
-            "$RUNNER_TEMP/storefront/" "${SSH_USER}@${SSH_HOST}:${TARGET_DIR}/"
+          FTP_USER: ${{ secrets.FTP_USER }}
+          FTP_PASSWORD: ${{ secrets.FTP_PASSWORD }}
+        run: python scripts/deploy.py "$RUNNER_TEMP/storefront"
