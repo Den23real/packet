@@ -128,13 +128,11 @@ async function run(browser) {
     if (process.env.QA_DIR) await page.screenshot({path: path.join(process.env.QA_DIR, name + '.png')});
   };
 
-  if (process.argv.includes('--full')) await checkPages(page);
-  const notice = 'Уточним наличие, количество и цену. Запрос не резервирует товар.';
-  await go('contacts.html');
-  assert.equal(await page.locator('#map iframe').count(), 0);
   const widget = 'https://yandex.ru/map-widget/v1/**';
   await page.route(widget, route => route.fulfill({contentType:'text/html', body:'Map'}));
-  const [request] = await Promise.all([page.waitForRequest(widget), click('#map-preview button')]);
+  if (process.argv.includes('--full')) await checkPages(page);
+  const notice = 'Уточним наличие, количество и цену. Запрос не резервирует товар.';
+  const [request] = await Promise.all([page.waitForRequest(widget), go('contacts.html')]);
   const params = new URL(request.url()).searchParams;
   assert.equal(params.get('pt'), '39.240414,51.65315,pm2rdm');
   assert.equal(params.get('z'), '18');

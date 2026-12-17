@@ -17,6 +17,7 @@ class Page(HTMLParser):
     def __init__(self, path):
         super().__init__(convert_charrefs=True)
         self.path = path
+        self.frames = []
         self.ids = []
         self.refs = []
         self.metas = {}
@@ -34,6 +35,8 @@ class Page(HTMLParser):
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == 'iframe':
+            self.frames.append(a.get('src') or '')
         if tag not in VOID:
             self.stack.append(tag)
         if 'id' in a:
@@ -98,8 +101,10 @@ for name, page in pages.items():
     raw = page.path.read_text()
     check('href="privacy.html"' in raw and 'href="contacts.html#seller"' in raw
           and 'href="delivery.html#returns"' in raw, 'missing customer information')
-    check('<iframe' not in raw and 'http://upakovka-vrn.ru' not in raw,
-          'unexpected embedded content or insecure site URL')
+    check(len(page.frames) == (1 if name == 'contacts.html' else 0)
+          and all(src.startswith('https://yandex.ru/map-widget/v1/?') for src in page.frames),
+          'expected only the Yandex map on contacts')
+    check('http://upakovka-vrn.ru' not in raw, 'insecure site URL')
     check('Оформить заказ' not in raw, 'catalogue must request a quote')
     for placeholder in ['example.com', 'denis@mail.ru', 'https://t.me/"', 'https://wa.me/"']:
         check(placeholder not in raw, 'placeholder '+placeholder)
